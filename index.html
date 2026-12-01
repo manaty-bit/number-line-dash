@@ -137,7 +137,19 @@ body[data-screen=game] .footer{padding:10px 0;flex-wrap:wrap}
 .ml-kids-title{border:0!important;background:transparent!important;box-shadow:none!important;color:inherit;padding:4px!important;line-height:1.2;font-size:14px;font-weight:800;letter-spacing:0}
 .ml-portal-link .ml-brand-inline{margin-right:0}
 @media(max-width:600px){.ml-portal-link{min-width:44px;min-height:40px}.ml-kids-title{font-size:12px}.ml-title-group{gap:4px}.ml-kids-nav{flex-wrap:wrap;gap:4px}}
-</style></head>
+</style>
+<style id="ml-header-balance-v1">
+/* App-specific header balance, without altering learning or navigation logic. */
+header.topbar{align-items:center;gap:12px}
+header.topbar .wordmark{gap:10px;min-width:0;line-height:1.2}
+header.topbar .ml-portal-link{min-width:50px;min-height:38px}
+header.topbar .ml-brand-symbol{width:48px;height:30px;object-fit:contain}
+header.topbar .mark{width:28px;height:28px;font-size:16px;flex-shrink:0}
+header.topbar .navright{flex-shrink:0}
+body:not([data-screen=game]) header.topbar{margin-bottom:14px}
+@media(max-width:600px){header.topbar{gap:7px;flex-wrap:wrap}header.topbar .wordmark{gap:6px;white-space:normal;font-size:13px}header.topbar .ml-portal-link{min-width:36px;min-height:32px}header.topbar .ml-brand-symbol{width:34px;height:22px}header.topbar .mark{display:none}header.topbar .navright{margin-left:auto}body:not([data-screen=game]) header.topbar{margin-bottom:10px}}
+</style>
+</head>
 <body><div class="page">
 <header class="topbar">
  <div class="wordmark"><a class="ml-portal-link" href="https://manaty-bit.github.io/math-app-portal/" target="_blank" rel="noopener noreferrer" aria-label="MANATY LAB ポータルサイトを別タブで開く / Open MANATY LAB portal in a new tab" title="MANATY LAB ポータルサイト（別タブ）"><img class="ml-brand-symbol" src="./assets/brand/v0.9/manaty-symbol.svg" width="36" height="23" alt="MANATY LAB" title="MANATY LAB" decoding="async"></a><div class="mark">±</div><span role="button" tabindex="0" data-ml-app-home aria-label="アプリのホーム画面へ / App home" title="アプリのホーム画面へ">NUMBER LINE DASH</span></div>
