@@ -550,7 +550,8 @@ function axisSpec(q,pixels){
  const budget=q?Math.abs(q.first)+q.steps.reduce((sum,s)=>sum+Math.abs(s.n),0)+1:LIMIT;
  const radius=width>=900?LIMIT:budget<=6?6:budget<=10?10:LIMIT;
  const margin=width>=900?40:32, span=width-2*margin;
- const labelEvery=span/(2*radius)*(Math.min(pixels||width,width)/width)>=23?1:2;
+ const pitch=span/(2*radius)*(Math.min(pixels||width,width)/width);
+ const labelEvery=pitch>=23?1:pitch>=11.5?2:3;
  return {width,radius,margin,span,labelEvery};
 }
 let axisLayout=axisSpec(null,1000);
