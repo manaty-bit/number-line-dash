@@ -294,10 +294,11 @@ body[data-ui=fun] #gameScreen .legenddot.st{background:#81e7be}body[data-ui=fun]
 #gameScreen[data-tutorial=true] .gamegrid{grid-template-columns:minmax(0,1fr) minmax(180px,25%);grid-template-areas:"question question" "board board" "feedback action" "note note"}
 #gameScreen[data-tutorial=true] .scorecard{display:none}
 #gameScreen[data-tutorial=true] .hintfooter{display:none}
-#gameScreen[data-tutorial=true] .answercard:not(.good):not(.bad){visibility:hidden}
+#gameScreen[data-tutorial=true] .answercard:not(.good):not(.bad){visibility:hidden;min-height:0;padding-block:0}
 #gameScreen .walk-guide{position:relative;margin:5px 0 9px;background:#e4f2e9;color:#183d35;border:1px solid #9cc9b3;border-radius:8px;padding:7px 10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;line-height:1.45}
 #gameScreen .walk-guide strong{font-size:15px;white-space:normal}
 #gameScreen .walk-guide span{font-size:13px}
+#gameScreen[data-tutorial=true] .result-action{align-self:center}
 #gameScreen .walk-guide::after{content:"";position:absolute;left:clamp(10px,var(--guide-anchor,50%),calc(100% - 10px));bottom:-6px;width:10px;height:10px;background:#e4f2e9;border-right:1px solid #9cc9b3;border-bottom:1px solid #9cc9b3;transform:translateX(-50%) rotate(45deg);pointer-events:none}
 #gameScreen[data-phase=place] .pad{opacity:.65}
 #gameScreen .route{stroke-width:4}
@@ -603,6 +604,7 @@ function guide(){
  const s=TUTORIAL[tutorialStep];let title,body;
  if(locked){title=phaseText('③ 答えを確認','③ Check the answer');body=phaseText('着いた位置が答え。下のボタンで次へ進もう。','The finishing position is the answer. Select Next below.');}
  else if(placing){title=placed?phaseText('① 出発点を決定','① Confirm start'):phaseText('① 点を置こう','① Place the dot');body=placementError?phaseText('最初の数をもう一度確認してね。','Check the first number again.'):placed?phaseText('置いた点が最初の数と同じなら、決定を押そう。','If the dot matches the first number, confirm it.'):phaseText('式の最初の数 '+fmt(question.first)+' の目盛りをタップ。','Tap the tick for the first number, '+fmt(question.first)+'.');}
+ else if(tutorialFeedback==='bad'){title=phaseText('② 向きと移動の大きさを確認','② Check direction and distance');body=lang==='ja'?s.detailJa:s.detailEn;}
  else {title=guess===question.start?phaseText('② 点を動かそう','② Move the dot'):phaseText('② 移動先を決めよう','② Check your move');body=guess===question.start?(lang==='ja'?s.detailJa:s.detailEn)+' '+phaseText('点を指でつかんで動かす。','Hold and drag the dot.'):phaseText('移動が終わったら「これで決定！」を押そう。','When you finish moving, check your answer.');}
  if($('walkGuideTitle').textContent!==title)$('walkGuideTitle').textContent=title;
  if($('walkGuideBody').textContent!==body)$('walkGuideBody').textContent=body;
@@ -612,6 +614,7 @@ function drawTrack(show=false){
  const routes=$('routes'),markers=$('markers');routes.replaceChildren();markers.replaceChildren();if(!question)return;const q=question,axis=$('track');
  if(!placing){const sx=xp(origin());routes.append(svg('line',{x1:sx,y1:73,x2:xp(guess),y2:73,class:'guessroute'}));
  const lx=Math.max(48,Math.min(axisLayout.width-48,sx));
+ if(origin()!==q.path[0]){const ox=xp(q.path[0]);markers.append(svg('rect',{x:ox-4,y:69,width:8,height:8,rx:1,fill:'#81e7be'}));markers.lastChild.append(svg('title',{},phaseText('最初の出発点 ','Original start ')+fmt(q.path[0])));}
  markers.append(svg('path',{d:`M${lx} 30 L${sx} 54 V63`,stroke:'#81e7be','stroke-width':2,fill:'none','stroke-dasharray':'4 3'}));
  markers.append(svg('rect',{x:lx-46,y:7,width:92,height:23,rx:5,fill:'#b7f3dd'}));
  markers.append(svg('text',{x:lx,y:23,'text-anchor':'middle','font-size':13,'font-weight':800,fill:'#14343a'},phaseText('出発 '+fmt(origin()),'START '+fmt(origin()))));
@@ -622,7 +625,7 @@ function drawTrack(show=false){
  $('currentPosition').textContent=placing?(placed?phaseText('選択：','Selected: ')+fmt(guess):phaseText('出発点を選択','Choose start')):t('pos',fmt(guess));
  guide();
 }
-function setGuess(n){if(locked||expired||!question)return;guess=Math.min(axisLayout.radius,Math.max(-axisLayout.radius,Math.round(n)));if(placing){placed=true;placementError=false;placementUI();}drawTrack(false)}
+function setGuess(n){if(locked||expired||!question)return;guess=Math.min(axisLayout.radius,Math.max(-axisLayout.radius,Math.round(n)));if(placing){placed=true;placementError=false;placementUI();}else if(tutorial&&tutorialFeedback==='bad'){tutorialFeedback='start';placementUI();}drawTrack(false)}
 function submit(){if(!question||locked||expired)return;if(placing){confirmPlacement();return;}
 if(tutorial){
  const correct=guess===question.target;const box=$('answerBox');
