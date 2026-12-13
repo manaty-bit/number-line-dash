@@ -1,0 +1,29 @@
+name: NUMBER WALK QA
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  math-and-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/math.cjs
+      - run: npm install --no-save --no-package-lock playwright && npx playwright install --with-deps chromium
+      - name: Tutorial, devices, drag, award and timed challenge
+        run: |
+          python3 -m http.server 8771 --bind 127.0.0.1 >/tmp/walk-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8771/ >/dev/null && break; sleep 1; done
+          QA_ARTIFACTS="$RUNNER_TEMP/number-walk" node tests/browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: number-walk-browser
+          path: ${{ runner.temp }}/number-walk
+          if-no-files-found: warn

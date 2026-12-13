@@ -1,0 +1,6 @@
+MANATY Walk Math is a renamed WOFF subset of Latin Modern Math,
+originally from https://github.com/manaty-bit/math-app-portal/tree/main/apps/proportion-quest/fonts.
+Sources and copyright credits are preserved in the font name records.
+Subset covers the numeral, sign, parentheses, comparison and arrow characters used by NUMBER WALK.
+The WOFF is encoded in walk-math.css for same-origin, standalone delivery.
+Distributed under the GUST Font License; see GUST-FONT-LICENSE.txt.

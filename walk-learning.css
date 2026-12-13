@@ -1,0 +1,75 @@
+/* The number line and its current position stay near the equation. */
+[hidden], #gameScreen .direction-wait { display: none !important; }
+body[data-screen=game] .page { padding-block-start: 4px; }
+body[data-screen=game] header.topbar { padding-block: 2px; margin-bottom: 5px; }
+body[data-screen=game] header.topbar .navbtn { min-height: 40px; }
+#gameScreen .back { display: inline-block; padding: 4px 6px; font-size: 13px; }
+#gameScreen .gamehead { display: inline-flex; margin: 0 0 5px .25rem; }
+#gameScreen .gamehead .gamelabel { display: none; }
+#gameScreen .gamehead .gametitle { font-size: clamp(15px, 2.3vw, 25px); }
+#gameScreen[data-tutorial=true] .question-card { padding: 6px 9px; }
+#gameScreen[data-tutorial=true] .question-card .starting { display: none; }
+#gameScreen[data-tutorial=true] .walk-guide { margin: 2px 0 4px; min-height: 49px; padding: 4px 8px; }
+#gameScreen[data-tutorial=true] .walk-guide span { line-height: 1.35; }
+#gameScreen[data-tutorial=true] .answercard { display: none; }
+#gameScreen[data-tutorial=true][data-phase=done] .answercard { display: grid; }
+#gameScreen[data-tutorial=true] .boardtop { display: flex; align-items: center; flex-wrap: wrap; gap: .3rem .6rem; }
+#walkDisplacement { font-size: 12px; font-weight: 750; }
+#gameScreen .axis-arrow { fill: #43665e; }
+body[data-ui=fun] #gameScreen .axis-arrow { fill: #d4e5e8; }
+#gameScreen #track { touch-action: none; }
+#gameScreen .walk-dot { stroke-width: 3; }
+#gameScreen[data-tutorial=true] .pad { display: none; }
+#gameScreen[data-tutorial=true][data-phase=move] .pad { display: grid; grid-template-columns: 1fr 1fr; }
+#gameScreen[data-tutorial=true] .pad [data-move="3"], #gameScreen[data-tutorial=true] .pad [data-move="-3"] { display: none; }
+.direction-picker { display: flex; justify-content: center; flex-wrap: wrap; gap: 5px; }
+.direction-picker button { min-height: 44px; flex: 1 1 90px; color: #193f37; background: #f2f8f3; border: 1px solid #93b3a5; border-radius: 8px; font-weight: 750; }
+#gameScreen .controlrow > button { min-height: 40px; }
+#gameScreen[data-phase=direction] #resetPosition, #gameScreen[data-tutorial=true] .controlrow small { display: none; }
+@media (max-width: 660px) {
+  #gameScreen[data-tutorial=true] #track .ticktxt { font-size: 16px; }
+  #gameScreen .boardtop #currentPosition { margin: 0; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  body[data-screen=game] header.topbar { min-height: 0; }
+  body[data-screen=game] header.topbar .wordmark { font-size: 12px; }
+  #gameScreen .gamehead .gametitle { font-size: 15px; }
+  #gameScreen[data-tutorial=true] .gamegrid {
+    grid-template-columns: minmax(0, 1fr) minmax(124px, 22%);
+    grid-template-areas: "question action" "board board" "feedback feedback";
+  }
+  #gameScreen[data-tutorial=true] .walk-guide { min-height: 34px; gap: 2px 8px; }
+}
+#gameScreen[data-tutorial=true] .result-action { min-width: 0; }
+#gameScreen .result-action .direction-picker { width: 100%; }
+@media (orientation: landscape) and (max-height: 500px) {
+  #gameScreen[data-tutorial=true][data-phase=direction] .gamegrid { grid-template-columns: minmax(0, 1fr) minmax(200px, 33%); }
+  #gameScreen[data-tutorial=true] .direction-picker button { flex: 1 1 0; min-width: 60px; padding-inline: 3px; }
+}
+.equation, .lesson .example, #gameScreen .ticktxt { font-family: "MANATY Walk Math", "STIX Two Math", "Cambria Math", serif; }
+#gameScreen .axis-key { display:flex; justify-content:space-between; gap:5px; font-size:11px; font-weight:750; color:#385651; }
+body[data-ui=fun] #gameScreen .axis-key { color:#d4e5e8; }
+#gameScreen .walk-guide::after {
+  top: -6px;
+  bottom: auto;
+  border: 0;
+  border-left: 1px solid #9cc9b3;
+  border-top: 1px solid #9cc9b3;
+}
+#walkDisplacement { margin: .2rem 0; }
+@media (orientation: landscape) and (max-height: 500px) {
+  #gameScreen[data-tutorial=true] .gamegrid,
+  #gameScreen[data-tutorial=true][data-phase=direction] .gamegrid {
+    grid-template-columns: minmax(0, 1fr) minmax(206px, 33%);
+  }
+}
+#walkTools { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:4px 8px; }
+#walkTools button { min-height:40px; padding:4px 8px; border:1px solid #bad0c4; border-radius:6px; }
+@media (orientation: landscape) and (max-height: 500px) {
+  #gameScreen[data-tutorial=true] .result-action {
+    display:grid; grid-template:44px 32px / minmax(0,1fr); gap:2px;
+    align-self:start;
+  }
+  #gameScreen[data-tutorial=true] #walkTools { grid-row:2; }
+  #gameScreen[data-tutorial=true] #walkTools button { min-height:31px; padding:2px 7px; }
+}
