@@ -334,8 +334,8 @@ body[data-ui=fun] #gameScreen .legenddot.st{background:#81e7be}body[data-ui=fun]
    <div class="gamegrid">
    <div class="gameleft">
     <div class="gamecard question-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:9px"><div class="smallcaps" id="missionNum">MISSION 01 / 10</div><div class="smallcaps" id="progressHelp">KEEP GOING!</div></div><div class="progressline" id="pips"></div><div class="equation" id="equation">6 + (−2) = ?</div><div class="starting" id="startHint">出発点：6</div></div>
-    <div class="gamecard board-card"><div class="board"><div class="boardtop"><b data-i="lineTitle">数字の道</b><span id="currentPosition">いまの位置：6</span><span id="walkDisplacement" hidden></span></div><div id="walkGuide" class="walk-guide hide" role="status" aria-live="polite"><strong id="walkGuideTitle"></strong><span id="walkGuideBody"></span></div><div class="trackscroll" id="trackscroll"><svg id="track" viewBox="0 0 1000 263" role="slider" aria-label="答えの位置" aria-valuemin="-15" aria-valuemax="15" aria-valuenow="0" tabindex="0"><g id="ticks"></g><line class="axisline" x1="40" y1="105" x2="960" y2="105"/><g id="routes"></g><g id="markers"></g><rect data-axis-hit="" x="0" y="35" width="1000" height="128" fill="transparent"/></svg></div><div class="axis-key"><span id="negativeWay"></span><span id="zeroPoint"></span><span id="positiveWay"></span></div><div class="boardlegend"><span><i class="legenddot st"></i><span data-i="departure">出発</span></span><span><i class="legenddot pr"></i><span data-i="prediction">予想</span></span><span><i class="legenddot cr"></i><span data-i="answer">答え</span></span></div></div>
-     <div class="pad"><button class="move neg" data-move="-3">◀ 3</button><button class="move neg" data-move="-1">◀ 1</button><button class="move" data-move="1">1 ▶</button><button class="move" data-move="3">3 ▶</button></div><div class="controlrow"><button type="button" class="textbtn" id="walkHelp" hidden></button><small data-i="controlHint">数直線をタップしても移動できます</small><button class="textbtn" id="resetPosition" data-i="reset">↺ 出発点に戻す</button></div>
+    <div class="gamecard board-card"><div class="board"><div class="boardtop"><b data-i="lineTitle">数字の道</b><span id="currentPosition">いまの位置：6</span></div><div class="trackscroll" id="trackscroll"><svg id="track" viewBox="0 0 1000 263" role="slider" aria-label="答えの位置" aria-valuemin="-15" aria-valuemax="15" aria-valuenow="0" tabindex="0"><g id="ticks"></g><line class="axisline" x1="40" y1="105" x2="960" y2="105"/><g id="routes"></g><g id="markers"></g><rect data-axis-hit="" x="0" y="35" width="1000" height="128" fill="transparent"/></svg></div><div id="walkGuide" class="walk-guide hide" role="status" aria-live="polite"><strong id="walkGuideTitle"></strong><span id="walkGuideBody"></span></div><div class="axis-key"><span id="negativeWay"></span><span id="zeroPoint"></span><span id="positiveWay"></span></div><p id="walkDisplacement" hidden></p><div class="boardlegend"><span><i class="legenddot st"></i><span data-i="departure">出発</span></span><span><i class="legenddot pr"></i><span data-i="prediction">予想</span></span><span><i class="legenddot cr"></i><span data-i="answer">答え</span></span></div></div>
+     <div class="pad"><button class="move neg" data-move="-3">◀ 3</button><button class="move neg" data-move="-1">◀ 1</button><button class="move" data-move="1">1 ▶</button><button class="move" data-move="3">3 ▶</button></div><div class="controlrow"><small data-i="controlHint">数直線をタップしても移動できます</small><button class="textbtn" id="resetPosition" data-i="reset">↺ 出発点に戻す</button></div>
     </div>
    </div>
    <aside class="gameright"><div class="scorecard"><div class="scoretop" id="scoreHeading">PROGRESS</div><div class="scorenumbers"><strong id="scoreValue">0</strong><span id="scoreUnit">/ 10 正解</span></div><p id="scoreDetail">間違えた問題も最後まで解こう。</p><div class="mini"><span id="accuracyLabel">正答率 0%</span><span id="timeRemain">∞</span></div></div>
@@ -343,7 +343,7 @@ body[data-ui=fun] #gameScreen .legenddot.st{background:#81e7be}body[data-ui=fun]
        <button type="button" data-direction="-1">← 左</button>
        <button type="button" data-direction="0">動かない</button>
        <button type="button" data-direction="1">右 →</button>
-     </div></div><div class="hintfooter" id="gameFooter">最後までクリアすると、提出用の賞状がもらえるよ。</div>
+     </div><div id="walkTools" hidden><button type="button" class="textbtn" id="walkHelp" hidden></button></div></div><div class="hintfooter" id="gameFooter">最後までクリアすると、提出用の賞状がもらえるよ。</div>
    </aside>
   </div>
  </section>
@@ -482,7 +482,7 @@ function loadState(){
   if(Object.hasOwn(data,'player'))saveState();
  }catch{}
 }
-function go(target){screen=target;document.body.dataset.screen=target;for(const v of ['home','learn','history','game'])$(v+'Screen').classList.toggle('hide',v!==target);window.scrollTo(0,0);if(target!=='game')clearRunning();if(target==='history')renderHistory();if(target==='home')renderChapters();}
+function go(target){screen=target;document.body.dataset.screen=target;for(const v of ['home','learn','history','game'])$(v+'Screen').classList.toggle('hide',v!==target);window.scrollTo({top:0,left:0,behavior:'instant'});if(target!=='game')clearRunning();if(target==='history')renderHistory();if(target==='home')renderChapters();}
 
 function renderChapters(){const grid=$('chapterGrid');grid.replaceChildren();const passed=tutorialPassed;$('tutorialInvite').classList.toggle('done',passed);$('tutorialHome').textContent=passed?t('tutorialDoneButton'):t('tutorialCardButton');$('tutorialInvite').querySelector('p').textContent=passed?t('tutorialCardDone'):t('tutorialCardText');const done=id=>Boolean(records[id]);$('completedPill').textContent=t('pComplete',STAGES.filter(s=>done(s.id)).length);STAGES.forEach((s,i)=>{const card=document.createElement('button');card.type='button';card.className='chcard';const finished=done(s.id);if(finished)card.classList.add('done');card.style.textAlign='left';const num=document.createElement('div');num.className='num';num.textContent=String(i+1).padStart(2,'0');const tag=document.createElement('div');tag.className='tag';tag.textContent=(finished?'✓ '+t('done'):'STAGE '+String(i+1).padStart(2,'0'))+' · '+(lang==='ja'?s.capJa:s.capEn);const h=document.createElement('h3');h.textContent=lang==='ja'?s.ja:s.en;const p=document.createElement('p');p.textContent=lang==='ja'?s.hintJa:s.hintEn;const foot=document.createElement('div');foot.className='foot';foot.innerHTML=`<span>${finished?t('retry'):t('newPlay')}</span><span class="goarrow">↗</span>`;card.append(num,tag,h,p,foot);card.addEventListener('click',()=>startStage(i));grid.appendChild(card)})}
 function renderLessons(){const ls=$('lessons');ls.replaceChildren();const content=lang==='ja'?[
@@ -501,6 +501,8 @@ function startChallenge(){clearRunning();tutorial=false;chapter=-1;challenge=tru
 function renderPips(){const p=$('pips');p.replaceChildren();if(tutorial){p.classList.remove('hide');for(let i=0;i<TUTORIAL_LENGTH;i++){const dot=document.createElement('i');dot.className=i<tutorialStep||(i===tutorialStep&&locked)?'good':i===tutorialStep?'current':'';p.append(dot)}return;}if(challenge){p.classList.add('hide');return;}p.classList.remove('hide');for(let i=0;i<COUNT;i++){const node=document.createElement('i');node.className=i<answers.length?(answers[i]?'good':'bad'):(i===answers.length?'current':'');p.appendChild(node)}}
 function renderQuestion(){if(expired)return;
 $('gameScreen').dataset.tutorial=String(tutorial);
+$('walkTools').hidden=!tutorial;
+(tutorial?$('walkTools'):document.querySelector('.controlrow')).append($('resetPosition'));
 cancelDrag(false);placing=false;placed=false;placementError=false;directionPending=false;directionError=false;helpOpen=false;$('submitAnswer').textContent=t('submit');$('resetPosition').textContent=t('reset');$('gameScreen').dataset.phase='move';
 checkpoint=1;missed=false;feedback='ready';challengeAdjustment=null;
 if(tutorial){
@@ -695,7 +697,7 @@ if(challenge&&performance.now()>=deadline){finishChallenge();return;}
   $('nextAnswer').focus({preventScroll:true});
  }
 }
-function next(){if(tutorial){if(!locked)return;if(tutorialStep===TUTORIAL_LENGTH-1){tutorialPassed=true;saveState();startStage(0);}else{tutorialStep++;renderQuestion();}return;}if(challenge||!locked)return;if(answers.length>=COUNT)finishStage();else renderQuestion()}
+function next(){if(tutorial){if(!locked)return;if(tutorialStep===TUTORIAL_LENGTH-1){tutorialPassed=true;saveState();startStage(0);}else{tutorialStep++;renderQuestion();window.scrollTo({top:0,left:0,behavior:"instant"});}return;}if(challenge||!locked)return;if(answers.length>=COUNT)finishStage();else renderQuestion()}
 function award(stage){
  const type=stage===null?'challenge':'chapter',id=stage===null?null:STAGES[stage].id;
  const c={type,stage:id,correct:answers.filter(Boolean).length,total:answers.length,accuracy:grading(),date:stamp(),id:uniqueId(),...(type==='chapter'?{retried:answers.filter(ok=>!ok).length}:{}),perfect:type==='chapter'&&answers.length===COUNT&&answers.every(Boolean),attempt:id?(records[id]?.attempts||0)+1:++attempts};

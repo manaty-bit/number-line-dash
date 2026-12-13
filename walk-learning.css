@@ -49,3 +49,27 @@ body[data-ui=fun] #gameScreen .axis-arrow { fill: #d4e5e8; }
 .equation, .lesson .example, #gameScreen .ticktxt { font-family: "MANATY Walk Math", "STIX Two Math", "Cambria Math", serif; }
 #gameScreen .axis-key { display:flex; justify-content:space-between; gap:5px; font-size:11px; font-weight:750; color:#385651; }
 body[data-ui=fun] #gameScreen .axis-key { color:#d4e5e8; }
+#gameScreen .walk-guide::after {
+  top: -6px;
+  bottom: auto;
+  border: 0;
+  border-left: 1px solid #9cc9b3;
+  border-top: 1px solid #9cc9b3;
+}
+#walkDisplacement { margin: .2rem 0; }
+@media (orientation: landscape) and (max-height: 500px) {
+  #gameScreen[data-tutorial=true] .gamegrid,
+  #gameScreen[data-tutorial=true][data-phase=direction] .gamegrid {
+    grid-template-columns: minmax(0, 1fr) minmax(206px, 33%);
+  }
+}
+#walkTools { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:4px 8px; }
+#walkTools button { min-height:40px; padding:4px 8px; border:1px solid #bad0c4; border-radius:6px; }
+@media (orientation: landscape) and (max-height: 500px) {
+  #gameScreen[data-tutorial=true] .result-action {
+    display:grid; grid-template:44px 32px / minmax(0,1fr); gap:2px;
+    align-self:start;
+  }
+  #gameScreen[data-tutorial=true] #walkTools { grid-row:2; }
+  #gameScreen[data-tutorial=true] #walkTools button { min-height:31px; padding:2px 7px; }
+}
