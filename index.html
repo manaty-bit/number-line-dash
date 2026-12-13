@@ -334,7 +334,7 @@ body[data-ui=fun] #gameScreen .legenddot.st{background:#81e7be}body[data-ui=fun]
    <div class="gamegrid">
    <div class="gameleft">
     <div class="gamecard question-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:9px"><div class="smallcaps" id="missionNum">MISSION 01 / 10</div><div class="smallcaps" id="progressHelp">KEEP GOING!</div></div><div class="progressline" id="pips"></div><div class="equation" id="equation">6 + (−2) = ?</div><div class="starting" id="startHint">出発点：6</div></div>
-    <div class="gamecard board-card"><div class="board"><div class="boardtop"><b data-i="lineTitle">数字の道</b><span id="currentPosition">いまの位置：6</span><span id="walkDisplacement" hidden></span></div><div id="walkGuide" class="walk-guide hide" role="status" aria-live="polite"><strong id="walkGuideTitle"></strong><span id="walkGuideBody"></span></div><div class="trackscroll" id="trackscroll"><svg id="track" viewBox="0 0 1000 263" role="slider" aria-label="答えの位置" aria-valuemin="-15" aria-valuemax="15" aria-valuenow="0" tabindex="0"><g id="ticks"></g><line class="axisline" x1="40" y1="105" x2="960" y2="105"/><g id="routes"></g><g id="markers"></g><rect data-axis-hit="" x="0" y="35" width="1000" height="128" fill="transparent"/></svg></div><div class="boardlegend"><span><i class="legenddot st"></i><span data-i="departure">出発</span></span><span><i class="legenddot pr"></i><span data-i="prediction">予想</span></span><span><i class="legenddot cr"></i><span data-i="answer">答え</span></span></div></div>
+    <div class="gamecard board-card"><div class="board"><div class="boardtop"><b data-i="lineTitle">数字の道</b><span id="currentPosition">いまの位置：6</span><span id="walkDisplacement" hidden></span></div><div id="walkGuide" class="walk-guide hide" role="status" aria-live="polite"><strong id="walkGuideTitle"></strong><span id="walkGuideBody"></span></div><div class="trackscroll" id="trackscroll"><svg id="track" viewBox="0 0 1000 263" role="slider" aria-label="答えの位置" aria-valuemin="-15" aria-valuemax="15" aria-valuenow="0" tabindex="0"><g id="ticks"></g><line class="axisline" x1="40" y1="105" x2="960" y2="105"/><g id="routes"></g><g id="markers"></g><rect data-axis-hit="" x="0" y="35" width="1000" height="128" fill="transparent"/></svg></div><div class="axis-key"><span id="negativeWay"></span><span id="zeroPoint"></span><span id="positiveWay"></span></div><div class="boardlegend"><span><i class="legenddot st"></i><span data-i="departure">出発</span></span><span><i class="legenddot pr"></i><span data-i="prediction">予想</span></span><span><i class="legenddot cr"></i><span data-i="answer">答え</span></span></div></div>
      <div class="pad"><button class="move neg" data-move="-3">◀ 3</button><button class="move neg" data-move="-1">◀ 1</button><button class="move" data-move="1">1 ▶</button><button class="move" data-move="3">3 ▶</button></div><div class="controlrow"><button type="button" class="textbtn" id="walkHelp" hidden></button><small data-i="controlHint">数直線をタップしても移動できます</small><button class="textbtn" id="resetPosition" data-i="reset">↺ 出発点に戻す</button></div>
     </div>
    </div>
@@ -638,6 +638,9 @@ function drawTrack(show=false){
  $('currentPosition').textContent=placing?(placed?phaseText('選択：','Selected: ')+fmt(guess):phaseText('出発点を選択','Choose start')):t('pos',fmt(guess));
  const movementLabel=$('walkDisplacement');
  movementLabel.hidden=placing||directionPending||!tutorial;
+ $('negativeWay').textContent=phaseText('← 負の方向','← Negative');
+ $('zeroPoint').textContent=phaseText('0 は原点','0 is the origin');
+ $('positiveWay').textContent=phaseText('正の方向 →','Positive →');
  movementLabel.textContent=phaseText('出発 ','Start ')+fmt(origin())+phaseText(' · 移動量 ',' · Displacement ')+signed(guess-origin());
  guide();
 }
@@ -655,7 +658,7 @@ if(tutorial){
  $('answerMessage').textContent=tutorialStep===TUTORIAL_LENGTH-1?t('tutorialFinishedText'):t('result',fmt(question.target));
  $('answerDetail').textContent=evaluation(question);$('submitAnswer').classList.add('hide');
  $('nextAnswer').classList.remove('hide');$('nextAnswer').textContent=tutorialStep===TUTORIAL_LENGTH-1?t('tutorialNextStage'):t('tutorialNext');
- $('tutorialFill').style.width=((tutorialStep+1)*100/TUTORIAL_LENGTH)+'%';renderPips();renderScore();drawTrack(true);return;
+renderPips();renderScore();drawTrack(true);return;
 }
 if(challenge&&performance.now()>=deadline){finishChallenge();return;}
  const target=challenge?question.target:question.path[checkpoint];

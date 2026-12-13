@@ -47,3 +47,5 @@ body[data-ui=fun] #gameScreen .axis-arrow { fill: #d4e5e8; }
   #gameScreen[data-tutorial=true] .direction-picker button { flex: 1 1 0; min-width: 60px; padding-inline: 3px; }
 }
 .equation, .lesson .example, #gameScreen .ticktxt { font-family: "MANATY Walk Math", "STIX Two Math", "Cambria Math", serif; }
+#gameScreen .axis-key { display:flex; justify-content:space-between; gap:5px; font-size:11px; font-weight:750; color:#385651; }
+body[data-ui=fun] #gameScreen .axis-key { color:#d4e5e8; }
