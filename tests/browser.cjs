@@ -91,6 +91,13 @@ async function exercise(page){
   const [expr]=(await page.locator('#equation').textContent()).replaceAll('−','-').split('=');
   const [a,operation,n]=expr.match(/-?\d+|[+-]/g);
   const first=Number(a),last=operation==='+'?first+Number(n):first-Number(n);
+  if(i===0){
+   await tap(page,false,first+1);await click('resetPosition');
+   assert.equal((await page.locator('#practiceCombo').innerText()).trim(),'COMBO 0');
+   await tap(page,false,first+1);await click('submitAnswer');
+   assert.equal(await page.locator('#gameScreen').getAttribute('data-phase'),'place');
+  }
+  if(i===1)await click('practiceHint');
   await tap(page,false,first);await click('submitAnswer');
   if(i===0){
    const wrong=last===first?first+1:first;
@@ -100,6 +107,8 @@ async function exercise(page){
   await tap(page,false,last);await click('submitAnswer');await click('nextAnswer');
  }
  assert.equal(await page.locator('#certOverlay').isVisible(),true);
+ assert.match(await page.locator('#practiceResult').textContent(),/最終正答率 100%.*自力正答率 80%.*8 \/ 1 \/ 1/);
+
  assert.match(await page.locator('#certificateLearning').textContent(),/初回正解 9 \/ 10 問.*再挑戦で正解 1/);
  const state=await page.evaluate(()=>JSON.parse(localStorage.getItem('number-line-dash-v3')));
  assert.equal(state.records.addition.gold,false);assert.equal(state.certificates[0].retried,1);
