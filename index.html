@@ -343,7 +343,7 @@ body[data-ui=fun] #gameScreen .legenddot.st{background:#81e7be}body[data-ui=fun]
        <button type="button" data-direction="-1">← 左</button>
        <button type="button" data-direction="0">動かない</button>
        <button type="button" data-direction="1">右 →</button>
-     </div><div id="walkTools" hidden><button type="button" class="textbtn" id="walkHelp" hidden></button></div></div><div class="hintfooter" id="gameFooter">最後までクリアすると、提出用の賞状がもらえるよ。</div>
+     </div><div id="walkTools" hidden><button type="button" class="textbtn" id="walkHelp" hidden></button></div></div><div id="practiceTools" hidden><button type="button" class="textbtn" id="practiceHint"></button><span id="practiceCombo"></span><p id="practiceHintText" hidden role="status"></p></div><div class="hintfooter" id="gameFooter">最後までクリアすると、提出用の賞状がもらえるよ。</div>
    </aside>
   </div>
  </section>
@@ -351,7 +351,7 @@ body[data-ui=fun] #gameScreen .legenddot.st{background:#81e7be}body[data-ui=fun]
 <footer class="footer"><strong>NUMBER WALK · MATH GAME 01</strong><span data-i="footer">正しく考えた、その一歩が力になる。</span><span style="overflow-wrap:anywhere">© 2026 MANATY LAB. All rights reserved. · <a href="https://manaty-bit.github.io/math-app-portal/terms.html" target="_blank" rel="noopener noreferrer">利用条件 / Terms of use</a></span></footer>
 </div>
 <dialog class="overlay hide" id="nameOverlay" aria-labelledby="nameModalTitle"><div class="modal sm"><span class="eyebrow">LET'S GET STARTED</span><h2 id="nameModalTitle" data-i="namePrompt">プレイヤー名を教えてね</h2><p data-i="nameDesc">賞状に表示される名前を入力してください。名前は後から変更できます。</p><label for="nameInput" class="smallcaps" data-i="playerName">プレイヤー名</label><input class="input" id="nameInput" maxlength="32" autocomplete="off" data-placeholder="nameExample"><div class="modalaction"><button class="action outline" id="nameCancel" data-i="cancel">キャンセル</button><button class="action" id="nameSave" data-i="applyName">はじめる →</button></div></div></dialog>
-<dialog class="overlay hide" id="certOverlay" aria-labelledby="certModalTitle"><div class="modal"><span class="eyebrow">MISSION COMPLETE</span><h2 id="certModalTitle" data-i="certHeading">賞状が届きました！</h2><p data-i="certText">保存した画像を課題として提出できます。</p><div class="canvasbox"><canvas id="certificate" width="1440" height="1018" aria-label="賞状画像"></canvas></div><div class="certdetail"><span id="certStat"></span><span id="certTime"></span></div><p id="certificateLearning" hidden></p><div class="modalaction"><button class="action outline" id="certClose" data-i="close">とじる</button><button class="action outline" id="awardLanguage">EN</button><button class="action outline" id="awardName" data-i="nameNav">名前を入力</button><button class="action" id="certSave" data-i="saveImg">画像を保存する ↓</button></div></div></dialog>
+<dialog class="overlay hide" id="certOverlay" aria-labelledby="certModalTitle"><div class="modal"><span class="eyebrow">MISSION COMPLETE</span><h2 id="certModalTitle" data-i="certHeading">賞状が届きました！</h2><p data-i="certText">保存した画像を課題として提出できます。</p><div class="canvasbox"><p id="practiceResult" hidden></p><canvas id="certificate" width="1440" height="1018" aria-label="賞状画像"></canvas></div><div class="certdetail"><span id="certStat"></span><span id="certTime"></span></div><p id="certificateLearning" hidden></p><div class="modalaction"><button class="action outline" id="certClose" data-i="close">とじる</button><button class="action outline" id="awardLanguage">EN</button><button class="action outline" id="awardName" data-i="nameNav">名前を入力</button><button class="action" id="certSave" data-i="saveImg">画像を保存する ↓</button></div></div></dialog>
 <script>
 (function(root){
 'use strict';
@@ -362,6 +362,8 @@ function generate(stage,k){for(let tries=0;tries<3000;tries++){let first=rand(-8
 root.NumberLineDashEngine={LIMIT,delta,makeQ,generate};
 })(window);
 </script>
+<script src="./practice-session-v1.js"></script>
+
 <script>
 (()=>{
 'use strict';
@@ -482,7 +484,7 @@ function loadState(){
   if(Object.hasOwn(data,'player'))saveState();
  }catch{}
 }
-function go(target){screen=target;document.body.dataset.screen=target;for(const v of ['home','learn','history','game'])$(v+'Screen').classList.toggle('hide',v!==target);window.scrollTo({top:0,left:0,behavior:'instant'});if(target!=='game')clearRunning();if(target==='history')renderHistory();if(target==='home')renderChapters();}
+function go(target){if(target!=='game'){practice?.end();practice=null;}screen=target;document.body.dataset.screen=target;for(const v of ['home','learn','history','game'])$(v+'Screen').classList.toggle('hide',v!==target);window.scrollTo({top:0,left:0,behavior:'instant'});if(target!=='game')clearRunning();if(target==='history')renderHistory();if(target==='home')renderChapters();}
 
 function renderChapters(){const grid=$('chapterGrid');grid.replaceChildren();const passed=tutorialPassed;$('tutorialInvite').classList.toggle('done',passed);$('tutorialHome').textContent=passed?t('tutorialDoneButton'):t('tutorialCardButton');$('tutorialInvite').querySelector('p').textContent=passed?t('tutorialCardDone'):t('tutorialCardText');const done=id=>Boolean(records[id]);$('completedPill').textContent=t('pComplete',STAGES.filter(s=>done(s.id)).length);STAGES.forEach((s,i)=>{const card=document.createElement('button');card.type='button';card.className='chcard';const finished=done(s.id);if(finished)card.classList.add('done');card.style.textAlign='left';const num=document.createElement('div');num.className='num';num.textContent=String(i+1).padStart(2,'0');const tag=document.createElement('div');tag.className='tag';tag.textContent=(finished?'✓ '+t('done'):'STAGE '+String(i+1).padStart(2,'0'))+' · '+(lang==='ja'?s.capJa:s.capEn);const h=document.createElement('h3');h.textContent=lang==='ja'?s.ja:s.en;const p=document.createElement('p');p.textContent=lang==='ja'?s.hintJa:s.hintEn;const foot=document.createElement('div');foot.className='foot';foot.innerHTML=`<span>${finished?t('retry'):t('newPlay')}</span><span class="goarrow">↗</span>`;card.append(num,tag,h,p,foot);card.addEventListener('click',()=>startStage(i));grid.appendChild(card)})}
 function renderLessons(){const ls=$('lessons');ls.replaceChildren();const content=lang==='ja'?[
@@ -495,14 +497,28 @@ function renderLessons(){const ls=$('lessons');ls.replaceChildren();const conten
 ['03','Read both signs','Check the operation and the sign inside parentheses.','2 − (−3) = 2 + (+3) = 5'],
 ['04','Trace everything from zero','In longer expressions, the first number can also be a move from zero.','0 → +6 → +4 → +7']];content.forEach(([n,title,desc,ex])=>{const el=document.createElement('article');el.className='lesson';const small=document.createElement('div');small.className='index';small.textContent='LESSON '+n;const h=document.createElement('h3');h.textContent=title;const p=document.createElement('p');p.textContent=desc;const example=document.createElement('div');example.className='example';example.textContent=ex;el.append(small,h,p,example);ls.append(el)})}
 function clearRunning(){cancelDrag(false);if(interval)clearInterval(interval);interval=null;if(advance)clearTimeout(advance);advance=null;roundKey++;}
-function startTutorial(){clearRunning();tutorial=true;tutorialStep=0;tutorialFeedback='start';chapter=-1;challenge=false;question=null;answers=[];streak=0;locked=false;expired=false;winPending=false;go('game');renderQuestion()}
-function startStage(i){clearRunning();tutorial=false;chapter=i;challenge=false;question=null;answers=[];streak=0;locked=false;expired=false;winPending=false;go('game');renderQuestion()}
-function startChallenge(){clearRunning();tutorial=false;chapter=-1;challenge=true;question=null;answers=[];streak=0;locked=false;expired=false;winPending=false;deadline=performance.now()+60000;go('game');renderQuestion();interval=setInterval(()=>{if(!expired&&performance.now()>=deadline)finishChallenge();else renderScore()},80)}
+function startTutorial(){clearRunning();practice?.end();practice=null;tutorial=true;tutorialStep=0;tutorialFeedback='start';chapter=-1;challenge=false;question=null;answers=[];streak=0;locked=false;expired=false;winPending=false;go('game');renderQuestion()}
+let practice=null,practiceId=null;
+function practiceCopy(){
+ const active=!!practice&&!tutorial&&!challenge;
+ $('practiceTools').hidden=!active;
+ $('practiceHint').textContent=phaseText('考え方のヒント','Hint');
+ $('practiceCombo').textContent=active?' COMBO '+practice.snapshot().combo:'';
+ const item=question?.steps[checkpoint-1];
+ $('practiceHintText').textContent=placing?phaseText('式の最初の数と、数直線の目盛りを見比べよう。','Compare the first number with the ticks on the number line.'):item?.op==='-'?phaseText('引くときは、引く数の符号が示す向きと反対へ。','For subtraction, move opposite to the direction of the signed number.'):phaseText('足す数の符号で向き、絶対値で目盛りの数を考えよう。','Use the sign for the direction and the absolute value for the number of ticks.');
+}
+$('practiceHint').onclick=()=>{
+ if(!practice||locked||expired)return;
+ practice.hint(practiceId);practiceCopy();$('practiceHintText').hidden=false;
+};
+function startStage(i){clearRunning();practice=ManatyPracticeV1.createSession();tutorial=false;chapter=i;challenge=false;question=null;answers=[];streak=0;locked=false;expired=false;winPending=false;go('game');renderQuestion()}
+function startChallenge(){clearRunning();practice?.end();practice=null;tutorial=false;chapter=-1;challenge=true;question=null;answers=[];streak=0;locked=false;expired=false;winPending=false;deadline=performance.now()+60000;go('game');renderQuestion();interval=setInterval(()=>{if(!expired&&performance.now()>=deadline)finishChallenge();else renderScore()},80)}
 function renderPips(){const p=$('pips');p.replaceChildren();if(tutorial){p.classList.remove('hide');for(let i=0;i<TUTORIAL_LENGTH;i++){const dot=document.createElement('i');dot.className=i<tutorialStep||(i===tutorialStep&&locked)?'good':i===tutorialStep?'current':'';p.append(dot)}return;}if(challenge){p.classList.add('hide');return;}p.classList.remove('hide');for(let i=0;i<COUNT;i++){const node=document.createElement('i');node.className=i<answers.length?(answers[i]?'good':'bad'):(i===answers.length?'current':'');p.appendChild(node)}}
-function renderQuestion(){if(expired)return;
+function renderQuestion(){if(expired)return;practiceCopy();
 $('gameScreen').dataset.tutorial=String(tutorial);
 $('walkTools').hidden=!tutorial;
 (tutorial?$('walkTools'):document.querySelector('.controlrow')).append($('resetPosition'));
+$('practiceHintText').hidden=true;
 cancelDrag(false);placing=false;placed=false;placementError=false;directionPending=false;directionError=false;helpOpen=false;$('submitAnswer').textContent=t('submit');$('resetPosition').textContent=t('reset');$('gameScreen').dataset.phase='move';
 checkpoint=1;missed=false;feedback='ready';challengeAdjustment=null;
 if(tutorial){
@@ -515,7 +531,9 @@ if(tutorial){
  $('submitAnswer').classList.remove('hide');$('submitAnswer').disabled=false;$('nextAnswer').classList.add('hide');
  $('gameFooter').textContent=t('tutorialFooter');renderPips();renderScore();beginPlacement();return;
 }
-if(!challenge&&answers.length>=COUNT){finishStage();return;}const stage=challenge?Math.min(3,Math.floor(answers.length/3)):chapter;const k=answers.length+1;question=generate(stage,k);guess=question.start;locked=false;winPending=false;const ttl=challenge?t('challengeTitle'):(lang==='ja'?STAGES[stage].ja:STAGES[stage].en);$('gameTitle').textContent=ttl;$('gameEyebrow').textContent=challenge?'EXTRA MISSION / 60s':`STAGE ${String(stage+1).padStart(2,'0')} / 04`;$('missionNum').textContent=challenge?`MISSION ${String(answers.length+1).padStart(2,'0')}`:`MISSION ${String(answers.length+1).padStart(2,'0')} / 10`;$('progressHelp').textContent=question.zero?'START FROM ZERO':'KEEP GOING!';renderEquation();$('startHint').textContent=question.zero?t('fromZero'):t('startPoint',fmt(question.start));$('answerBox').className='answercard';$('answerIcon').textContent='✦';$('answerHeading').textContent=t('begin');$('answerMessage').textContent=t('beginDesc');$('answerDetail').textContent=t('beginDetail');$('submitAnswer').classList.remove('hide');$('nextAnswer').classList.add('hide');$('submitAnswer').disabled=false;$('gameFooter').textContent=challenge?t('challengeFinal'):t('finalNote');renderPips();renderScore();beginPlacement();}
+if(!challenge&&answers.length>=COUNT){finishStage();return;}const stage=challenge?Math.min(3,Math.floor(answers.length/3)):chapter;const k=answers.length+1;question=generate(stage,k);
+if(practice){practiceId=String(k);practice.begin(practiceId,chapter);}
+practiceCopy();guess=question.start;locked=false;winPending=false;const ttl=challenge?t('challengeTitle'):(lang==='ja'?STAGES[stage].ja:STAGES[stage].en);$('gameTitle').textContent=ttl;$('gameEyebrow').textContent=challenge?'EXTRA MISSION / 60s':`STAGE ${String(stage+1).padStart(2,'0')} / 04`;$('missionNum').textContent=challenge?`MISSION ${String(answers.length+1).padStart(2,'0')}`:`MISSION ${String(answers.length+1).padStart(2,'0')} / 10`;$('progressHelp').textContent=question.zero?'START FROM ZERO':'KEEP GOING!';renderEquation();$('startHint').textContent=question.zero?t('fromZero'):t('startPoint',fmt(question.start));$('answerBox').className='answercard';$('answerIcon').textContent='✦';$('answerHeading').textContent=t('begin');$('answerMessage').textContent=t('beginDesc');$('answerDetail').textContent=t('beginDetail');$('submitAnswer').classList.remove('hide');$('nextAnswer').classList.add('hide');$('submitAnswer').disabled=false;$('gameFooter').textContent=challenge?t('challengeFinal'):t('finalNote');renderPips();renderScore();beginPlacement();}
 function phaseText(ja,en){return lang==='ja'?ja:en}
 function placementUI(){
  const label=question.zero?'0':fmt(question.first);
@@ -541,8 +559,8 @@ function beginPlacement(){
 }
 function confirmPlacement(){
  if(!placed)return;
- if(guess!==origin()){placementError=true;placementUI();guide();return;}
- placing=false;placementError=false;directionPending=tutorial;directionError=false;helpOpen=false;renderEquation();placementUI();drawTrack(false);
+ if(guess!==origin()){practice?.answer(practiceId,false);practiceCopy();placementError=true;placementUI();guide();return;}
+ placing=false;placementError=false;$('practiceHintText').hidden=true;practiceCopy();directionPending=tutorial;directionError=false;helpOpen=false;renderEquation();placementUI();drawTrack(false);
 }
 function directionPick(answer){
  if(!tutorial || !directionPending || locked || expired)return;
@@ -665,9 +683,10 @@ renderPips();renderScore();drawTrack(true);return;
 if(challenge&&performance.now()>=deadline){finishChallenge();return;}
  const target=challenge?question.target:question.path[checkpoint];
  const correct=guess===target;
- if(!challenge&&!correct){missed=true;feedback='bad';renderFeedback();return;}
+ if(!challenge&&!correct){practice?.answer(practiceId,false);practiceCopy();missed=true;feedback='bad';renderFeedback();return;}
  if(!challenge&&checkpoint<question.path.length-1){
   checkpoint++;
+  $('practiceHintText').hidden=true;practiceCopy();
   renderEquation();
   feedback='step';
   $('startHint').textContent=t('stepProgress',checkpoint,question.path.length-1,fmt(origin()));
@@ -675,6 +694,8 @@ if(challenge&&performance.now()>=deadline){finishChallenge();return;}
   drawTrack(false);
   return;
  }
+ practice?.answer(practiceId,correct);practiceCopy();
+ $('practiceHintText').hidden=true;
  locked=true;
  answers.push(correct&&!missed);
  streak=correct?streak+1:0;
@@ -704,9 +725,9 @@ function award(stage){
  record(c);certificates.unshift(c);certificates=certificates.slice(0,50);saveState();
  return c;
 }
-function finishStage(){if(winPending)return;winPending=true;locked=true;const c=award(chapter);openAward(c);renderChapters()}
+function finishStage(){if(winPending)return;winPending=true;locked=true;practice?.end();const c=award(chapter);openAward(c);renderChapters()}
 function finishChallenge(){if(expired)return;expired=true;locked=true;clearRunning();const c=award(null);openAward(c);renderScore();}
-function retranslate(){document.documentElement.lang=lang;$('nameInput').placeholder=t('nameExample');$('certificate').setAttribute('aria-label',t('certHeading'));$('historyNav').textContent=t('historyNav');document.querySelectorAll('[data-i]').forEach(el=>{const v=t(el.dataset.i);if(el.dataset.i==='heroTitle'||el.dataset.i==='heroSub')el.innerHTML=v;else el.textContent=v});$('langNav').textContent=lang==='ja'?'EN':'日本語';$('awardLanguage').textContent=$('langNav').textContent;renderLessons();renderChapters();if(screen==='history')renderHistory();$('track').setAttribute('aria-label',t('lineTitle'));if(latest&&!$('certOverlay').classList.contains('hide'))openAward(latest);if(screen==='game'&&question){$('gameTitle').textContent=tutorial?t('tutorialTitle'):challenge?t('challengeTitle'):(lang==='ja'?STAGES[chapter].ja:STAGES[chapter].en);renderEquation();$('startHint').textContent=question.zero?t('fromZero'):t('startPoint',fmt(question.start));if(tutorial){
+function retranslate(){document.documentElement.lang=lang;practiceCopy();if($('certOverlay').open)renderPracticeResult(latest);$('nameInput').placeholder=t('nameExample');$('certificate').setAttribute('aria-label',t('certHeading'));$('historyNav').textContent=t('historyNav');document.querySelectorAll('[data-i]').forEach(el=>{const v=t(el.dataset.i);if(el.dataset.i==='heroTitle'||el.dataset.i==='heroSub')el.innerHTML=v;else el.textContent=v});$('langNav').textContent=lang==='ja'?'EN':'日本語';$('awardLanguage').textContent=$('langNav').textContent;renderLessons();renderChapters();if(screen==='history')renderHistory();$('track').setAttribute('aria-label',t('lineTitle'));if(latest&&!$('certOverlay').classList.contains('hide'))openAward(latest);if(screen==='game'&&question){$('gameTitle').textContent=tutorial?t('tutorialTitle'):challenge?t('challengeTitle'):(lang==='ja'?STAGES[chapter].ja:STAGES[chapter].en);renderEquation();$('startHint').textContent=question.zero?t('fromZero'):t('startPoint',fmt(question.start));if(tutorial){
  $('gameFooter').textContent=t('tutorialFooter');
  $('answerHeading').textContent=tutorialFeedback==='good'?(tutorialStep===TUTORIAL_LENGTH-1?t('tutorialFinished'):t('tutorialCorrect')):tutorialFeedback==='bad'?t('tutorialWrong'):t('tutorialReady');
  $('answerMessage').textContent=tutorialFeedback==='good'?(tutorialStep===TUTORIAL_LENGTH-1?t('tutorialFinishedText'):t('result',fmt(question.target))):tutorialFeedback==='bad'?t('tutorialWrongDetail'):t('tutorialReadyText');
@@ -714,7 +735,14 @@ function retranslate(){document.documentElement.lang=lang;$('nameInput').placeho
  $('nextAnswer').textContent=tutorialStep===TUTORIAL_LENGTH-1?t('tutorialNextStage'):t('tutorialNext');
 }else{$('gameFooter').textContent=challenge?t('challengeFinal'):t('finalNote');if(!challenge&&checkpoint>1)$('startHint').textContent=t('stepProgress',checkpoint,question.path.length-1,fmt(origin()));renderFeedback();}renderScore();if(placing)placementUI();else if(!locked&&feedback==='ready'&&!challenge&&checkpoint===1)placementUI();drawTrack(locked);}}
 function renderHistory(){const grid=$('historyList');grid.replaceChildren();const owned=certificates;$('recordBest').textContent=t('best',best);$('graduate').classList.toggle('hide',!STAGES.every(stage=>records[stage.id]));$('deleteRecords').disabled=!owned.length&&!tutorialPassed&&!Object.keys(records).length;if(!owned.length){const p=document.createElement('p');p.className='empty';p.textContent=t('empty');grid.append(p);return}owned.forEach(c=>{const b=document.createElement('div');b.className='history';const small=document.createElement('small');small.textContent=c.date+(c.archived?' · '+t('legacy'):'');const title=document.createElement('b');title.textContent=c.type==='challenge'?t('challengeCert'):(c.perfect?t('perfectCert'):t('chapterCert'));const desc=document.createElement('div');desc.textContent=c.type==='challenge'?t('certScore',c.correct):`${STAGES.find(stage=>stage.id===c.stage)?.[lang]||''} · ${t('accuracy',c.accuracy)}`;const btn=document.createElement('button');btn.textContent=t('certAgain');btn.addEventListener('click',()=>openAward(c));b.append(small,title,desc,btn);grid.append(b)})}
-function openAward(c){latest=c;drawCertificate(c);$('certOverlay').classList.remove('hide');if(!$('certOverlay').open)$('certOverlay').showModal();$('certStat').textContent=c.type==='graduation'?t('graduation'):t('counts',c.correct,c.total-c.correct,c.total);$('certTime').textContent=c.date;
+function renderPracticeResult(c){
+ const output=$('practiceResult'), summary=c?.type==='chapter'&&winPending?practice?.snapshot():null;
+ output.hidden=!summary;
+ if(!summary)return;
+ const pct=n=>n===null?'—':Math.round(n*100)+'%';
+ output.textContent=phaseText('演習結果　最終正答率 ','Practice results · Final accuracy ')+pct(summary.rate)+' · '+phaseText('自力正答率 ','Independent accuracy ')+pct(summary.selfRate)+' · '+phaseText('最高コンボ ','Best combo ')+summary.bestCombo+' · '+phaseText('自力・ヒント・再挑戦 ','Independent / Assisted / Retry ')+[summary.selfCorrect,summary.hintCorrect,summary.retryCorrect].join(' / ');
+}
+function openAward(c){latest=c;renderPracticeResult(c);drawCertificate(c);$('certOverlay').classList.remove('hide');if(!$('certOverlay').open)$('certOverlay').showModal();$('certStat').textContent=c.type==='graduation'?t('graduation'):t('counts',c.correct,c.total-c.correct,c.total);$('certTime').textContent=c.date;
  const summary=$('certificateLearning');
  summary.hidden=c.type!=='chapter'||!Number.isSafeInteger(c.retried)||c.retried<0||c.retried>c.total;
  summary.textContent=summary.hidden?'':phaseText('初回正解 ','First try correct ')+c.correct+' / '+c.total+phaseText(' 問・移動の再挑戦で正解 ',' · Correct after retry ')+c.retried;

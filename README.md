@@ -64,3 +64,9 @@ Except for third-party materials and similar content, copyright belongs to the r
 Without permission from the rights holder, redistribution of the source code or modified versions, sale of the resource itself, and redistribution as paid content are prohibited.
 
 [共通利用条件 / Common terms](https://manaty-bit.github.io/math-app-portal/terms.html)
+
+## Phase 5-A-6 候補
+
+通常学習ステージは、出発点から最後の到着点までをPractice V1の1問として集計。出発点の誤決定と誤った到着点の確定は同じ問題内の誤答。ドラッグ、途中の正しい到着、取消、未選択は提出にしない。ヒントは考え方のみ。既存の賞状と競技は公開時点の条件を使用し、出発点の誤りや新しいヒントを追加の賞状条件にしない。
+
+検証済み。固定例と生成6,000件、Chromium 8画面、タッチ取消、賞状PNGと旧履歴、60秒競技、Practice V1のヒント・再挑戦・2種類の正答率。再開コマンドは既存の `tests/math.cjs` と `tests/browser.cjs`。実機は未確認。
