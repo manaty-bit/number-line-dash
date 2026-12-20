@@ -309,6 +309,7 @@ body[data-ui=fun] #gameScreen .legenddot.st{background:#81e7be}body[data-ui=fun]
 </style>
 <link rel="stylesheet" href="./assets/fonts/walk-math.css">
 <link rel="stylesheet" href="./walk-learning.css">
+<link rel="stylesheet" href="./phase7.css">
 </head>
 <body><div class="page">
 <header class="topbar">
@@ -320,7 +321,7 @@ body[data-ui=fun] #gameScreen .legenddot.st{background:#81e7be}body[data-ui=fun]
   <div class="sectionbar" id="stageArea"><div><span class="eyebrow" data-i="chapterEyebrow">STAGE SELECT</span><h2 data-i="chooseTitle">ステージ選択</h2></div><div class="home-tools"><div class="progresspill" id="completedPill">0 / 4 修了</div><button class="navbtn" id="learnHome" data-i="learnBtn">基本を学ぶ</button></div></div>
   <div class="tutorial-invite" id="tutorialInvite">
     <div class="tutorial-face" aria-hidden="true"><svg viewBox="0 0 82 82"><circle cx="41" cy="45" r="30" fill="#ffa96a" stroke="#204d4b" stroke-width="5"/><path d="M39 15 29 2M43 15 53 2" fill="none" stroke="#204d4b" stroke-width="5" stroke-linecap="round"/><circle cx="30" cy="39" r="3.3" fill="#204d4b"/><circle cx="52" cy="39" r="3.3" fill="#204d4b"/><path d="M29 53q12 14 25 0" fill="none" stroke="#204d4b" stroke-width="4" stroke-linecap="round"/></svg></div>
-    <div class="tutorial-copy"><div class="eyebrow">STAGE 00 · TUTORIAL</div><h3 data-i="tutorialCardTitle">はじめての数直線</h3><p data-i="tutorialCardText">笑顔のランナーと4つの練習。正負の数の加法・減法と移動の向きを覚えよう！</p></div>
+    <div class="tutorial-copy"><div class="eyebrow">STAGE 00 · TUTORIAL</div><h3 data-i="tutorialCardTitle">はじめての数直線</h3><p data-i="tutorialCardText">全7問。正負の数の加法・減法と移動の向きを覚えよう！</p></div>
     <button type="button" class="action" id="tutorialHome" data-i="tutorialCardButton">練習してみる ↗</button>
   </div>
   <div class="chaptergrid" id="chapterGrid"></div>
@@ -334,7 +335,8 @@ body[data-ui=fun] #gameScreen .legenddot.st{background:#81e7be}body[data-ui=fun]
    <div class="gamegrid">
    <div class="gameleft">
     <div class="gamecard question-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:9px"><div class="smallcaps" id="missionNum">MISSION 01 / 10</div><div class="smallcaps" id="progressHelp">KEEP GOING!</div></div><div class="progressline" id="pips"></div><div class="equation" id="equation">6 + (−2) = ?</div><div class="starting" id="startHint">出発点：6</div></div>
-    <div class="gamecard board-card"><div class="board"><div class="boardtop"><b data-i="lineTitle">数字の道</b><span id="currentPosition">いまの位置：6</span></div><div class="trackscroll" id="trackscroll"><svg id="track" viewBox="0 0 1000 263" role="slider" aria-label="答えの位置" aria-valuemin="-15" aria-valuemax="15" aria-valuenow="0" tabindex="0"><g id="ticks"></g><line class="axisline" x1="40" y1="105" x2="960" y2="105"/><g id="routes"></g><g id="markers"></g><rect data-axis-hit="" x="0" y="35" width="1000" height="128" fill="transparent"/></svg></div><div id="walkGuide" class="walk-guide hide" role="status" aria-live="polite"><strong id="walkGuideTitle"></strong><span id="walkGuideBody"></span></div><div class="axis-key"><span id="negativeWay"></span><span id="zeroPoint"></span><span id="positiveWay"></span></div><p id="walkDisplacement" hidden></p><div class="boardlegend"><span><i class="legenddot st"></i><span data-i="departure">出発</span></span><span><i class="legenddot pr"></i><span data-i="prediction">予想</span></span><span><i class="legenddot cr"></i><span data-i="answer">答え</span></span></div></div>
+    <div class="gamecard board-card"><div class="board"><div class="boardtop"><b data-i="lineTitle">数字の道</b><span id="currentPosition">いまの位置：6</span></div><div class="trackscroll" id="trackscroll"><svg id="track" viewBox="0 0 1000 263" role="slider" aria-label="答えの位置" aria-valuemin="-15" aria-valuemax="15" aria-valuenow="0" tabindex="0"><g id="ticks"></g><line class="axisline" x1="40" y1="105" x2="960" y2="105"/><g id="routes"></g><g id="markers"></g><g id="walkReplay" aria-hidden="true"></g><rect data-axis-hit="" x="0" y="35" width="1000" height="128" fill="transparent"/></svg></div><div id="walkGuide" class="walk-guide hide" role="status" aria-live="polite"><strong id="walkGuideTitle"></strong><span id="walkGuideBody"></span></div><div class="axis-key"><span id="negativeWay"></span><span id="zeroPoint"></span><span id="positiveWay"></span></div><p id="walkDisplacement" hidden></p><div class="boardlegend"><span><i class="legenddot st"></i><span data-i="departure">出発</span></span><span><i class="legenddot pr"></i><span data-i="prediction">予想</span></span><span><i class="legenddot cr"></i><span data-i="answer">答え</span></span></div></div>
+     <div id="review" hidden><button type="button" id="replayBack">↶</button><div aria-live="polite"><span id="reviewMath"></span><span id="reviewText"></span></div><button type="button" id="replayNext"></button></div>
      <div class="pad"><button class="move neg" data-move="-3">◀ 3</button><button class="move neg" data-move="-1">◀ 1</button><button class="move" data-move="1">1 ▶</button><button class="move" data-move="3">3 ▶</button></div><div class="controlrow"><small data-i="controlHint">数直線をタップしても移動できます</small><button class="textbtn" id="resetPosition" data-i="reset">↺ 出発点に戻す</button></div>
     </div>
    </div>
@@ -351,7 +353,7 @@ body[data-ui=fun] #gameScreen .legenddot.st{background:#81e7be}body[data-ui=fun]
 <footer class="footer"><strong>NUMBER WALK · MATH GAME 01</strong><span data-i="footer">正しく考えた、その一歩が力になる。</span><span style="overflow-wrap:anywhere">© 2026 MANATY LAB. All rights reserved. · <a href="https://manaty-bit.github.io/math-app-portal/terms.html" target="_blank" rel="noopener noreferrer">利用条件 / Terms of use</a></span></footer>
 </div>
 <dialog class="overlay hide" id="nameOverlay" aria-labelledby="nameModalTitle"><div class="modal sm"><span class="eyebrow">LET'S GET STARTED</span><h2 id="nameModalTitle" data-i="namePrompt">プレイヤー名を教えてね</h2><p data-i="nameDesc">賞状に表示される名前を入力してください。名前は後から変更できます。</p><label for="nameInput" class="smallcaps" data-i="playerName">プレイヤー名</label><input class="input" id="nameInput" maxlength="32" autocomplete="off" data-placeholder="nameExample"><div class="modalaction"><button class="action outline" id="nameCancel" data-i="cancel">キャンセル</button><button class="action" id="nameSave" data-i="applyName">はじめる →</button></div></div></dialog>
-<dialog class="overlay hide" id="certOverlay" aria-labelledby="certModalTitle"><div class="modal"><span class="eyebrow">MISSION COMPLETE</span><h2 id="certModalTitle" data-i="certHeading">賞状が届きました！</h2><p data-i="certText">保存した画像を課題として提出できます。</p><div class="canvasbox"><p id="practiceResult" hidden></p><canvas id="certificate" width="1440" height="1018" aria-label="賞状画像"></canvas></div><div class="certdetail"><span id="certStat"></span><span id="certTime"></span></div><p id="certificateLearning" hidden></p><div class="modalaction"><button class="action outline" id="certClose" data-i="close">とじる</button><button class="action outline" id="awardLanguage">EN</button><button class="action outline" id="awardName" data-i="nameNav">名前を入力</button><button class="action" id="certSave" data-i="saveImg">画像を保存する ↓</button></div></div></dialog>
+<dialog class="overlay hide" id="certOverlay" aria-labelledby="certModalTitle"><div class="modal"><span class="eyebrow">MISSION COMPLETE</span><h2 id="certModalTitle" data-i="certHeading">賞状が届きました！</h2><p data-i="certText">保存した画像を課題として提出できます。</p><div id="practiceResult" hidden></div><div class="canvasbox"><canvas id="certificate" width="1440" height="1018" aria-label="賞状画像"></canvas></div><div class="certdetail"><span id="certStat"></span><span id="certTime"></span></div><p id="certificateLearning" hidden></p><div class="modalaction"><button class="action outline" id="certClose" data-i="close">とじる</button><button class="action outline" id="awardLanguage">EN</button><button class="action outline" id="awardName" data-i="nameNav">名前を入力</button><button class="action" id="certSave" data-i="saveImg">画像を保存する ↓</button></div></div></dialog>
 <script>
 (function(root){
 'use strict';
@@ -379,8 +381,8 @@ const STAGES=[
 {id:'mixed',ja:'正負の数の足し算・引き算',en:'Add & subtract',hintJa:'記号を見分けて、正しく動かそう',hintEn:'Watch both signs and choose your route',capJa:'応用',capEn:'APPLY'},
 {id:'complex',ja:'正負の数の複合問題',en:'Multi-step expressions',hintJa:'0から出発して式全体をたどろう',hintEn:'Trace every term starting at zero',capJa:'チャレンジ',capEn:'CHALLENGE'}
 ];
-const TXT={ja:{homeEyebrow:'MATH GAME · 01',heroTitle:'ナンバーウォーク<span style="color:#ff9759">。</span>',heroSub:'正と負を、動かしてつかもう。<br>10問ずつのミッションをクリアして、賞状を手に入れよう。',start:'プレイする',learnBtn:'基本を学ぶ',chapterEyebrow:'STAGE SELECT',chooseTitle:'ステージ選択',extra:'EXTRA MISSION',challengeTitle:'60秒チャレンジ',challengeDesc:'時間内に何問解ける？ 記録入りの賞状に挑戦しよう。',challengeGo:'挑戦する ↗',back:'← タイトルへ',learnEyebrow:'READY TO PLAY?',learnTitle:'まずは、考え方をつかもう。',learnSub:'数直線の動きをイメージできれば、負の数の計算はもっとわかりやすくなる。',selectStages:'ステージを選ぶ →',awardHistory:'これまでの賞状',historySub:'保存した賞状をもう一度表示できます。',lineTitle:'数字の道',departure:'出発',prediction:'予想',answer:'答え',controlHint:'数直線をタップしても移動できます',reset:'↺ 出発点に戻す',submit:'これで決定！ →',next:'次の問題へ →',footer:'正しく考えた、その一歩が力になる。',namePrompt:'プレイヤー名を教えてね',nameDesc:'賞状に表示される名前を入力してください。名前は後から変更できます。',playerName:'プレイヤー名',cancel:'キャンセル',letsGo:'はじめる →',certHeading:'賞状が届きました！',certText:'保存した画像を課題として提出できます。',close:'とじる',saveImg:'画像を保存する ↓',nameNav:'名前を入力',historyNav:'賞状の記録',done:'修了',newPlay:'はじめる',retry:'もう一度',chapShort:'STAGE',pComplete:n=>`${n} / 4 修了`,startPoint:n=>`出発点：${n}`,fromZero:'0から出発！ 最初の数も、0からの移動として考えよう。',pos:n=>`いまの位置：${n}`,correct:'正解！ いい動きだね',incorrect:'おしい！ 動きを確認しよう',begin:'答えを予想しよう',beginDesc:'数直線を動かして「これで決定！」を押してね。',beginDetail:'計算の動きを目で確認しよう。',result:n=>`答えは ${n}。`,chapterNote:'間違えた問題も最後まで解こう。',challengeNote:'集中して正解を積み重ねよう。',finalNote:'最後までクリアすると、提出用の賞状がもらえるよ。',challengeFinal:'終了すると記録の賞状が出ます。',progress:'PROGRESS',scoreUnit:'/ 10 正解',questionUnit:'問正解',accuracy:n=>`正答率 ${n}%`,bonus:'3連続正解 +2秒',penalty:'不正解 −5秒',nextResult:'結果と賞状を見る →',certAgain:'賞状を見る',empty:'まだ賞状がありません。ステージをクリアしてみよう！',chapterCert:'学習修了証',perfectCert:'パーフェクト賞状',challengeCert:'60秒チャレンジ賞状',certAward:'すべての問題を正解したことをたたえます。',certFinish:'このステージの学習を修了しました。',certTimer:'60秒の挑戦をやり切りました。',certCount:'正解数',certRate:'正答率',certDate:'発行日時',certPlayer:'プレイヤー',certNo:'提出番号',certFraction:(a,b)=>`${a} / ${b} 問正解`,certScore:n=>`${n} 問正解`,introLearn:'基本学習まとめ',tutorialCardTitle:'はじめての数直線',tutorialCardText:'笑顔のランナーと4つの練習。左右への動かし方を覚えよう！',tutorialCardButton:'練習してみる ↗',tutorialDoneButton:'もう一度練習 ↗',tutorialCardDone:'チュートリアルクリア！ いつでもやり直せるよ。',tutorialTitle:'はじめての数直線',tutorialReady:'いっしょに動かそう！',tutorialReadyText:'数直線を動かして、正しい場所で決定しよう。',tutorialWrong:'もう少し！ もう一回やってみよう',tutorialWrongDetail:'間違えても大丈夫。矢印を押してやり直せるよ。',tutorialCorrect:'できた！ いい感じ！',tutorialFinished:'チュートリアルクリア！',tutorialFinishedText:'正負の数の加法・減法の4つのルールを覚えたね。ステージ1へ進もう！',tutorialNext:'次の練習へ →',tutorialNextStage:'ステージ1へ進む →',tutorialProgress:'TUTORIAL',tutorialScoreUnit:'/ 4 STEP',tutorialScoreDetail:'間違えても何度でもやり直せるよ。',tutorialScoreNote:'符号と演算記号から向きを考えよう。',tutorialFooter:'ここは練習だから、何度間違えても大丈夫！'},
-en:{homeEyebrow:'MATH GAME · 01',heroTitle:'NUMBER WALK<span style="color:#ff9759">.</span>',heroSub:'Move numbers. Understand signs.<br>Clear ten missions per stage to earn an award.',start:'PLAY NOW',learnBtn:'LEARN THE RULES',chapterEyebrow:'STAGE SELECT',chooseTitle:'Choose a stage',extra:'EXTRA MISSION',challengeTitle:'60-SECOND CHALLENGE',challengeDesc:'How many answers in one minute? Win your score certificate.',challengeGo:'PLAY ↗',back:'← Back to title',learnEyebrow:'READY TO PLAY?',learnTitle:'See how signed numbers move.',learnSub:'Picture the movement, and every calculation becomes easier to follow.',selectStages:'Choose a stage →',awardHistory:'Your certificates',historySub:'Open and save previously earned certificates.',lineTitle:'NUMBER LINE',departure:'Start',prediction:'Guess',answer:'Answer',controlHint:'You can also tap or drag the number line.',reset:'↺ Return to start',submit:'CHECK ANSWER →',next:'NEXT QUESTION →',footer:'Every move helps you understand.',namePrompt:'What is your player name?',nameDesc:'This name appears on your award. You can change it later.',playerName:'Player name',cancel:'Cancel',letsGo:'START →',certHeading:'You earned a certificate!',certText:'Save this image and submit it as your assignment.',close:'CLOSE',saveImg:'SAVE IMAGE ↓',nameNav:'Enter name',historyNav:'My awards',done:'Completed',newPlay:'PLAY',retry:'REPLAY',chapShort:'STAGE',pComplete:n=>`${n} / 4 completed`,startPoint:n=>`Start at ${n}`,fromZero:'Start at 0! Treat the first number as your first move.',pos:n=>`Your position: ${n}`,correct:'Correct! Great move.',incorrect:'Almost! Review the movement.',begin:'Predict the finish',beginDesc:'Move on the number line, then check your answer.',beginDetail:'Follow each movement to learn the rule.',result:n=>`Answer: ${n}.`,chapterNote:'Finish all ten, even if you miss some.',challengeNote:'Keep collecting correct answers.',finalNote:'Finish this stage to earn a certificate.',challengeFinal:'Your certificate appears when time is up.',progress:'PROGRESS',scoreUnit:'/ 10 correct',questionUnit:'correct',accuracy:n=>`Accuracy ${n}%`,bonus:'3 correct in a row +2s',penalty:'Wrong answer −5s',nextResult:'VIEW RESULT & AWARD →',certAgain:'VIEW AWARD',empty:'No certificates yet. Finish a stage to earn one!',chapterCert:'CERTIFICATE',perfectCert:'PERFECT AWARD',challengeCert:'60-SECOND AWARD',certAward:'Congratulations on answering every question correctly!',certFinish:'You successfully completed this stage.',certTimer:'You finished the 60-second challenge.',certCount:'CORRECT',certRate:'ACCURACY',certDate:'ISSUED AT',certPlayer:'PLAYER',certNo:'SUBMISSION ID',certFraction:(a,b)=>`${a} / ${b} correct`,certScore:n=>`${n} correct`,introLearn:'LEARN THE BASICS',tutorialCardTitle:'Your first number line',tutorialCardText:'Four quick steps with our smiling runner. Learn how adding and subtracting signed numbers determines direction!',tutorialCardButton:'START TUTORIAL ↗',tutorialDoneButton:'PRACTICE AGAIN ↗',tutorialCardDone:'Tutorial complete! You can replay any time.',tutorialTitle:'Your first number line',tutorialReady:'Give it a try!',tutorialReadyText:'Move along the number line and check the finish.',tutorialWrong:'Nearly! Give it another try.',tutorialWrongDetail:'You can try as many times as you like. Use the arrows.',tutorialCorrect:'You got it! Nice move!',tutorialFinished:'Tutorial complete!',tutorialFinishedText:'You mastered all four moves. Head to Stage 1!',tutorialNext:'NEXT STEP →',tutorialNextStage:'GO TO STAGE 1 →',tutorialProgress:'TUTORIAL',tutorialScoreUnit:'/ 4 STEPS',tutorialScoreDetail:'Try again as often as you need.',tutorialScoreNote:'Use the operation and sign to choose a direction.',tutorialFooter:'This is practice. Mistakes are part of learning!'}};
+const TXT={ja:{homeEyebrow:'MATH GAME · 01',heroTitle:'ナンバーウォーク<span style="color:#ff9759">。</span>',heroSub:'正と負を、動かしてつかもう。<br>10問ずつのミッションをクリアして、賞状を手に入れよう。',start:'プレイする',learnBtn:'基本を学ぶ',chapterEyebrow:'STAGE SELECT',chooseTitle:'ステージ選択',extra:'EXTRA MISSION',challengeTitle:'60秒チャレンジ',challengeDesc:'時間内に何問解ける？ 記録入りの賞状に挑戦しよう。',challengeGo:'挑戦する ↗',back:'← タイトルへ',learnEyebrow:'READY TO PLAY?',learnTitle:'まずは、考え方をつかもう。',learnSub:'数直線の動きをイメージできれば、負の数の計算はもっとわかりやすくなる。',selectStages:'ステージを選ぶ →',awardHistory:'これまでの賞状',historySub:'保存した賞状をもう一度表示できます。',lineTitle:'数字の道',departure:'出発',prediction:'予想',answer:'答え',controlHint:'数直線をタップしても移動できます',reset:'↺ 出発点に戻す',submit:'これで決定！ →',next:'次の問題へ →',footer:'正しく考えた、その一歩が力になる。',namePrompt:'プレイヤー名を教えてね',nameDesc:'賞状に表示される名前を入力してください。名前は後から変更できます。',playerName:'プレイヤー名',cancel:'キャンセル',letsGo:'はじめる →',certHeading:'賞状が届きました！',certText:'保存した画像を課題として提出できます。',close:'とじる',saveImg:'画像を保存する ↓',nameNav:'名前を入力',historyNav:'賞状の記録',done:'修了',newPlay:'はじめる',retry:'もう一度',chapShort:'STAGE',pComplete:n=>`${n} / 4 修了`,startPoint:n=>`出発点：${n}`,fromZero:'0から出発！ 最初の数も、0からの移動として考えよう。',pos:n=>`いまの位置：${n}`,correct:'正解！ いい動きだね',incorrect:'おしい！ 動きを確認しよう',begin:'答えを予想しよう',beginDesc:'数直線を動かして「これで決定！」を押してね。',beginDetail:'計算の動きを目で確認しよう。',result:n=>`答えは ${n}。`,chapterNote:'間違えた問題も最後まで解こう。',challengeNote:'集中して正解を積み重ねよう。',finalNote:'最後までクリアすると、提出用の賞状がもらえるよ。',challengeFinal:'終了すると記録の賞状が出ます。',progress:'PROGRESS',scoreUnit:'/ 10 正解',questionUnit:'問正解',accuracy:n=>`正答率 ${n}%`,bonus:'3連続正解 +2秒',penalty:'不正解 −5秒',nextResult:'結果と賞状を見る →',certAgain:'賞状を見る',empty:'まだ賞状がありません。ステージをクリアしてみよう！',chapterCert:'学習修了証',perfectCert:'パーフェクト賞状',challengeCert:'60秒チャレンジ賞状',certAward:'すべての問題を正解したことをたたえます。',certFinish:'このステージの学習を修了しました。',certTimer:'60秒の挑戦をやり切りました。',certCount:'正解数',certRate:'正答率',certDate:'発行日時',certPlayer:'プレイヤー',certNo:'提出番号',certFraction:(a,b)=>`${a} / ${b} 問正解`,certScore:n=>`${n} 問正解`,introLearn:'基本学習まとめ',tutorialCardTitle:'はじめての数直線',tutorialCardText:'全7問。出発点と向きを選び、数直線で足し算・引き算を確かめよう。',tutorialCardButton:'練習してみる ↗',tutorialDoneButton:'もう一度練習 ↗',tutorialCardDone:'チュートリアルクリア！ いつでもやり直せるよ。',tutorialTitle:'はじめての数直線',tutorialReady:'いっしょに動かそう！',tutorialReadyText:'数直線を動かして、正しい場所で決定しよう。',tutorialWrong:'もう少し！ もう一回やってみよう',tutorialWrongDetail:'間違えても大丈夫。矢印を押してやり直せるよ。',tutorialCorrect:'できた！ いい感じ！',tutorialFinished:'チュートリアルクリア！',tutorialFinishedText:'正負の数の加法・減法の4つのルールを覚えたね。ステージ1へ進もう！',tutorialNext:'次の練習へ →',tutorialNextStage:'ステージ1へ進む →',tutorialProgress:'TUTORIAL',tutorialScoreUnit:'/ 4 STEP',tutorialScoreDetail:'間違えても何度でもやり直せるよ。',tutorialScoreNote:'符号と演算記号から向きを考えよう。',tutorialFooter:'ここは練習だから、何度間違えても大丈夫！'},
+en:{homeEyebrow:'MATH GAME · 01',heroTitle:'NUMBER WALK<span style="color:#ff9759">.</span>',heroSub:'Move numbers. Understand signs.<br>Clear ten missions per stage to earn an award.',start:'PLAY NOW',learnBtn:'LEARN THE RULES',chapterEyebrow:'STAGE SELECT',chooseTitle:'Choose a stage',extra:'EXTRA MISSION',challengeTitle:'60-SECOND CHALLENGE',challengeDesc:'How many answers in one minute? Win your score certificate.',challengeGo:'PLAY ↗',back:'← Back to title',learnEyebrow:'READY TO PLAY?',learnTitle:'See how signed numbers move.',learnSub:'Picture the movement, and every calculation becomes easier to follow.',selectStages:'Choose a stage →',awardHistory:'Your certificates',historySub:'Open and save previously earned certificates.',lineTitle:'NUMBER LINE',departure:'Start',prediction:'Guess',answer:'Answer',controlHint:'You can also tap or drag the number line.',reset:'↺ Return to start',submit:'CHECK ANSWER →',next:'NEXT QUESTION →',footer:'Every move helps you understand.',namePrompt:'What is your player name?',nameDesc:'This name appears on your award. You can change it later.',playerName:'Player name',cancel:'Cancel',letsGo:'START →',certHeading:'You earned a certificate!',certText:'Save this image and submit it as your assignment.',close:'CLOSE',saveImg:'SAVE IMAGE ↓',nameNav:'Enter name',historyNav:'My awards',done:'Completed',newPlay:'PLAY',retry:'REPLAY',chapShort:'STAGE',pComplete:n=>`${n} / 4 completed`,startPoint:n=>`Start at ${n}`,fromZero:'Start at 0! Treat the first number as your first move.',pos:n=>`Your position: ${n}`,correct:'Correct! Great move.',incorrect:'Almost! Review the movement.',begin:'Predict the finish',beginDesc:'Move on the number line, then check your answer.',beginDetail:'Follow each movement to learn the rule.',result:n=>`Answer: ${n}.`,chapterNote:'Finish all ten, even if you miss some.',challengeNote:'Keep collecting correct answers.',finalNote:'Finish this stage to earn a certificate.',challengeFinal:'Your certificate appears when time is up.',progress:'PROGRESS',scoreUnit:'/ 10 correct',questionUnit:'correct',accuracy:n=>`Accuracy ${n}%`,bonus:'3 correct in a row +2s',penalty:'Wrong answer −5s',nextResult:'VIEW RESULT & AWARD →',certAgain:'VIEW AWARD',empty:'No certificates yet. Finish a stage to earn one!',chapterCert:'CERTIFICATE',perfectCert:'PERFECT AWARD',challengeCert:'60-SECOND AWARD',certAward:'Congratulations on answering every question correctly!',certFinish:'You successfully completed this stage.',certTimer:'You finished the 60-second challenge.',certCount:'CORRECT',certRate:'ACCURACY',certDate:'ISSUED AT',certPlayer:'PLAYER',certNo:'SUBMISSION ID',certFraction:(a,b)=>`${a} / ${b} correct`,certScore:n=>`${n} correct`,introLearn:'LEARN THE BASICS',tutorialCardTitle:'Your first number line',tutorialCardText:'Seven examples. Choose the start, decide which way to move and check the result.',tutorialCardButton:'START TUTORIAL ↗',tutorialDoneButton:'PRACTICE AGAIN ↗',tutorialCardDone:'Tutorial complete! You can replay any time.',tutorialTitle:'Your first number line',tutorialReady:'Give it a try!',tutorialReadyText:'Move along the number line and check the finish.',tutorialWrong:'Nearly! Give it another try.',tutorialWrongDetail:'You can try as many times as you like. Use the arrows.',tutorialCorrect:'You got it! Nice move!',tutorialFinished:'Tutorial complete!',tutorialFinishedText:'You mastered all four moves. Head to Stage 1!',tutorialNext:'NEXT STEP →',tutorialNextStage:'GO TO STAGE 1 →',tutorialProgress:'TUTORIAL',tutorialScoreUnit:'/ 4 STEPS',tutorialScoreDetail:'Try again as often as you need.',tutorialScoreNote:'Use the operation and sign to choose a direction.',tutorialFooter:'This is practice. Mistakes are part of learning!'}};
 Object.assign(TXT.ja,{
  legacy:'旧端末記録',combo:n=>`連続 ${n}`,stepDone:'その位置で正解。次の移動を考えよう。',retryMove:'出発点と移動の向きを確かめて、もう一度。',
  stepProgress:(i,n,start)=>`移動 ${i} / ${n} · 出発点：${start}`,
@@ -496,23 +498,96 @@ function renderLessons(){const ls=$('lessons');ls.replaceChildren();const conten
 ['02','Subtraction reverses the move','Subtracting a positive moves left, subtracting a negative moves right, and subtracting zero leaves you in place.','(+4) − (−3) = +7'],
 ['03','Read both signs','Check the operation and the sign inside parentheses.','2 − (−3) = 2 + (+3) = 5'],
 ['04','Trace everything from zero','In longer expressions, the first number can also be a move from zero.','0 → +6 → +4 → +7']];content.forEach(([n,title,desc,ex])=>{const el=document.createElement('article');el.className='lesson';const small=document.createElement('div');small.className='index';small.textContent='LESSON '+n;const h=document.createElement('h3');h.textContent=title;const p=document.createElement('p');p.textContent=desc;const example=document.createElement('div');example.className='example';example.textContent=ex;el.append(small,h,p,example);ls.append(el)})}
-function clearRunning(){cancelDrag(false);if(interval)clearInterval(interval);interval=null;if(advance)clearTimeout(advance);advance=null;roundKey++;}
+function clearRunning(){cancelReplay();clock?.setRunning(false);clock=null;cancelDrag(false);if(interval)clearInterval(interval);interval=null;if(advance)clearTimeout(advance);advance=null;roundKey++;}
 function startTutorial(){clearRunning();practice?.end();practice=null;tutorial=true;tutorialStep=0;tutorialFeedback='start';chapter=-1;challenge=false;question=null;answers=[];streak=0;locked=false;expired=false;winPending=false;go('game');renderQuestion()}
 let practice=null,practiceId=null;
+// Reconstruct each signed displacement from the completed path; never advance a live answer.
+let replayFrame=0,replayIndex=-1;
+function cancelReplay(){
+ cancelAnimationFrame(replayFrame);replayIndex=-1;
+ $('walkReplay').replaceChildren();
+ $('gameScreen').dataset.replay='false';
+}
+function reviewReady(){
+ cancelReplay();
+ $('review').hidden=!locked||challenge||!question;
+ if($('review').hidden)return;
+ $('replayBack').disabled=true;
+ $('replayNext').textContent=phaseText('再生','Play');
+ $('reviewMath').textContent=fmt(question.start)+' → '+fmt(question.target);
+ $('reviewText').textContent=phaseText('移動を一手ずつ確認','Review each move');
+ $('replayBack').setAttribute('aria-label',phaseText('一手戻す','Previous step'));
+}
+function replay(i){
+ if(!locked||challenge||expired||!question||screen!=='game')return;
+ const q=question,last=q.path.length-2;
+ cancelReplay();
+ replayIndex=i>last?0:Math.max(0,i);
+ const j=replayIndex,a=q.path[j],b=q.path[j+1],d=b-a;
+ const step=q.steps[j-Number(q.zero)];
+ const root=$('walkReplay'),x=xp(a),end=xp(b);
+ $('gameScreen').dataset.replay='true';
+ $('replayBack').disabled=j===0;
+ $('replayNext').textContent=j===last?phaseText('再生','Replay'):phaseText('次の手','Next');
+ const add=signed(d);
+ const action=fmt(a)+' + ('+add+') = '+fmt(b);
+ $('reviewMath').textContent=step?.op==='-'?fmt(a)+' − ('+signed(step.n)+') = '+fmt(a)+' + ('+add+')':action;
+ const dir=d===0?phaseText('そのまま','Stay'):phaseText((d>0?'右':'左')+'へ'+Math.abs(d),Math.abs(d)+(d>0?' right':' left'));
+ $('reviewText').textContent=(last? (j+1)+'/'+(last+1)+' · ':'')+dir+' · '+(a*b<0?fmt(a)+' → 0 → '+fmt(b):fmt(a)+' → '+fmt(b));
+ $('currentPosition').textContent=phaseText('到着点 ','Destination ')+fmt(q.target);
+ const ghost=svg('circle',{cx:x,cy:73,r:17,fill:'none',stroke:'currentColor','stroke-width':2.5,'stroke-dasharray':'4 3'});
+ const trail=svg('line',{x1:x,x2:x,y1:73,y2:73,class:'route'});
+ const dot=svg('circle',{cx:x,cy:73,r:11,fill:'#ffab5e',stroke:'#6e3915','stroke-width':2});
+ root.append(ghost,trail,dot);
+ const start=performance.now(),duration=matchMedia('(prefers-reduced-motion: reduce)').matches||!d?0:Math.abs(d)*165+350;
+ const zero=a*b<0?Math.abs(a/d):null;
+ function tick(now){
+  const ms=Math.max(0,now-start),pause=zero===null?0:Math.min(470,Math.max(0,ms-zero*duration));
+  const t=duration?Math.min(1,(ms-pause)/duration):1;
+  const pos=x+(end-x)*t;
+  trail.setAttribute('x2',pos);dot.setAttribute('cx',pos);
+  dot.setAttribute('fill',pause>0&&pause<470?'#f5d957':'#ffab5e');
+  if(t<1)replayFrame=requestAnimationFrame(tick);
+ }
+ tick(start);
+}
+$('replayNext').onclick=()=>replay(replayIndex+1);
+$('replayBack').onclick=()=>replay(replayIndex-1);
+let reviewResize;
+window.addEventListener('resize',()=>{
+ cancelAnimationFrame(reviewResize);
+ reviewResize=requestAnimationFrame(()=>{
+  if(screen!=='game'||!question||expired)return;
+  cancelDrag(true);setAxisForQuestion();drawTrack(locked);
+ });
+});
+let clock=null,moveErrors,highestStreak=0;
+function syncClock(){clock?.setRunning(!document.hidden&&screen==='game'&&!winPending)}
+document.addEventListener('visibilitychange',syncClock);
+function summaryOf(s){
+ const {problems,selfCorrect,hintCorrect,retryCorrect,hintsUsed,bestCombo,rate,selfRate}=s;
+ return {problems,selfCorrect,hintCorrect,retryCorrect,hintsUsed,bestCombo,rate,selfRate,elapsedMs:Math.floor(s.elapsedMs),...moveErrors};
+}
+
 function practiceCopy(){
  const active=!!practice&&!tutorial&&!challenge;
  $('practiceTools').hidden=!active;
  $('practiceHint').textContent=phaseText('考え方のヒント','Hint');
  $('practiceCombo').textContent=active?' COMBO '+practice.snapshot().combo:'';
- const item=question?.steps[checkpoint-1];
- $('practiceHintText').textContent=placing?phaseText('式の最初の数と、数直線の目盛りを見比べよう。','Compare the first number with the ticks on the number line.'):item?.op==='-'?phaseText('引くときは、引く数の符号が示す向きと反対へ。','For subtraction, move opposite to the direction of the signed number.'):phaseText('足す数の符号で向き、絶対値で目盛りの数を考えよう。','Use the sign for the direction and the absolute value for the number of ticks.');
+ const item=question?.steps[checkpoint-(question.zero?2:1)];
+ $('practiceHintText').textContent=placing&&question?.zero?phaseText('出発点は原点。数直線の0を探そう。','Find zero on the number line.'):
+ !placing&&question?.zero&&checkpoint===1?phaseText('0から最初の数まで動こう。','Move from zero to the first number.'):
+ placing?phaseText('式の最初の数と、数直線の目盛りを見比べよう。','Compare the first number with the ticks on the number line.'):item?.op==='-'?phaseText('引くときは、引く数の符号が示す向きと反対へ。','For subtraction, move opposite to the direction of the signed number.'):phaseText('足す数の符号で向き、絶対値で目盛りの数を考えよう。','Use the sign for the direction and the absolute value for the number of ticks.');
 }
 $('practiceHint').onclick=()=>{
  if(!practice||locked||expired)return;
  practice.hint(practiceId);practiceCopy();$('practiceHintText').hidden=false;
 };
-function startStage(i){clearRunning();practice=ManatyPracticeV1.createSession();tutorial=false;chapter=i;challenge=false;question=null;answers=[];streak=0;locked=false;expired=false;winPending=false;go('game');renderQuestion()}
-function startChallenge(){clearRunning();practice?.end();practice=null;tutorial=false;chapter=-1;challenge=true;question=null;answers=[];streak=0;locked=false;expired=false;winPending=false;deadline=performance.now()+60000;go('game');renderQuestion();interval=setInterval(()=>{if(!expired&&performance.now()>=deadline)finishChallenge();else renderScore()},80)}
+function startStage(i){clearRunning();practice=ManatyPracticeV1.createSession();
+ moveErrors={start:0,middle:0,end:0};
+ clock=ManatyPracticeV1.createVisibleTimer(()=>performance.now(),practice.addVisibleTime,!document.hidden);
+ tutorial=false;chapter=i;challenge=false;question=null;answers=[];streak=0;locked=false;expired=false;winPending=false;go('game');renderQuestion()}
+function startChallenge(){clearRunning();highestStreak=0;practice?.end();practice=null;tutorial=false;chapter=-1;challenge=true;question=null;answers=[];streak=0;locked=false;expired=false;winPending=false;deadline=performance.now()+60000;go('game');renderQuestion();interval=setInterval(()=>{if(!expired&&performance.now()>=deadline)finishChallenge();else renderScore()},80)}
 function renderPips(){const p=$('pips');p.replaceChildren();if(tutorial){p.classList.remove('hide');for(let i=0;i<TUTORIAL_LENGTH;i++){const dot=document.createElement('i');dot.className=i<tutorialStep||(i===tutorialStep&&locked)?'good':i===tutorialStep?'current':'';p.append(dot)}return;}if(challenge){p.classList.add('hide');return;}p.classList.remove('hide');for(let i=0;i<COUNT;i++){const node=document.createElement('i');node.className=i<answers.length?(answers[i]?'good':'bad'):(i===answers.length?'current':'');p.appendChild(node)}}
 function renderQuestion(){if(expired)return;practiceCopy();
 $('gameScreen').dataset.tutorial=String(tutorial);
@@ -559,7 +634,7 @@ function beginPlacement(){
 }
 function confirmPlacement(){
  if(!placed)return;
- if(guess!==origin()){practice?.answer(practiceId,false);practiceCopy();placementError=true;placementUI();guide();return;}
+ if(guess!==origin()){if(practice)moveErrors.start++;practice?.answer(practiceId,false);practiceCopy();placementError=true;placementUI();guide();return;}
  placing=false;placementError=false;$('practiceHintText').hidden=true;practiceCopy();directionPending=tutorial;directionError=false;helpOpen=false;renderEquation();placementUI();drawTrack(false);
 }
 function directionPick(answer){
@@ -589,7 +664,9 @@ function axisNumber(x){return (x-axisLayout.margin)*2*axisLayout.radius/axisLayo
 function setAxisForQuestion(){
  axisLayout=axisSpec(question,$('trackscroll').clientWidth);
  const axis=$('track'),{width,radius,margin}=axisLayout;
- const height=158+Math.max(0,(question?.path.length||2)-2)*25, top=tutorial?34:0;
+ const compact=matchMedia('(max-width: 660px), (max-height: 500px), (max-height: 800px) and (min-width: 981px)').matches;
+ axisLayout.compact=compact;
+ const height=compact?116:158+Math.max(0,(question?.path.length||2)-2)*25, top=tutorial?34:0;
  axis.setAttribute('viewBox','0 '+top+' '+width+' '+(height-top));
  axis.setAttribute('aria-valuemin',String(-radius));axis.setAttribute('aria-valuemax',String(radius));
  const line=axis.querySelector('.axisline');line.setAttribute('x1',margin);line.setAttribute('x2',width-margin);line.setAttribute('y1',73);line.setAttribute('y2',73);
@@ -644,6 +721,7 @@ function guide(){
  el.style.setProperty('--guide-anchor',placing&&!placed?'50%':100*xp(guess)/axisLayout.width+'%');
 }
 function drawTrack(show=false){
+ reviewReady();
  const routes=$('routes'),markers=$('markers');routes.replaceChildren();markers.replaceChildren();if(!question)return;const q=question,axis=$('track');
  if(!placing){const sx=xp(origin());routes.append(svg('line',{x1:sx,y1:73,x2:xp(guess),y2:73,class:'guessroute'}));
  const lx=Math.max(48,Math.min(axisLayout.width-48,sx));
@@ -653,7 +731,8 @@ function drawTrack(show=false){
  markers.append(svg('text',{x:lx,y:23,'text-anchor':'middle','font-size':13,'font-weight':800,fill:'#14343a'},phaseText('出発 '+fmt(origin()),'START '+fmt(origin()))));}
  markers.append(svg('rect',{x:sx-5,y:68,width:10,height:10,rx:2,fill:'#81e7be',stroke:'#d6ffeb','stroke-width':1.5}));}
  if(!placing||placed){const x=xp(guess);markers.append(svg('circle',{cx:x,cy:73,r:12,class:'walk-dot',fill:'#ffa96a',stroke:'#fff2db','stroke-width':2.3}));if(!placing){markers.append(svg('circle',{cx:x-4,cy:70,r:1.3,fill:'#183d3a'}));markers.append(svg('circle',{cx:x+4,cy:70,r:1.3,fill:'#183d3a'}));markers.append(svg('path',{d:`M${x-5} 76 Q${x} 81 ${x+5} 76`,fill:'none',stroke:'#183d3a','stroke-width':1.5,'stroke-linecap':'round'}));}else{markers.append(svg('text',{x,y:48,'text-anchor':'middle','font-size':20,'font-weight':900,fill:'#bd702f'},fmt(guess)));}}
- if(show){q.path.slice(1).forEach((n,i)=>{const old=q.path[i],yy=137+i*25,dir=Math.sign(n-old);if(!dir){markers.append(svg('text',{x:xp(n),y:yy,'text-anchor':'middle','font-size':13,fill:'#ccfce7'},'0'));return;}routes.append(svg('line',{x1:xp(old),y1:yy,x2:xp(n)-dir*5,y2:yy,class:'route'}));markers.append(svg('polygon',{points:`${xp(n)},${yy} ${xp(n)-dir*10},${yy-5} ${xp(n)-dir*10},${yy+5}`,fill:'#84e7bd'}));markers.append(svg('text',{x:(xp(old)+xp(n))/2,y:yy-7,'text-anchor':'middle','font-size':12,'font-weight':900,fill:'#ccfce7'},signed(n-old)));});markers.append(svg('circle',{cx:xp(q.target),cy:73,r:6,fill:'#9bbcfc',stroke:'#f5fbff','stroke-width':2}));}
+ if(show&&!axisLayout.compact){q.path.slice(1).forEach((n,i)=>{const old=q.path[i],yy=137+i*25,dir=Math.sign(n-old);if(!dir){markers.append(svg('text',{x:xp(n),y:yy,'text-anchor':'middle','font-size':13,fill:'#ccfce7'},'0'));return;}routes.append(svg('line',{x1:xp(old),y1:yy,x2:xp(n)-dir*5,y2:yy,class:'route'}));markers.append(svg('polygon',{points:`${xp(n)},${yy} ${xp(n)-dir*10},${yy-5} ${xp(n)-dir*10},${yy+5}`,fill:'#84e7bd'}));markers.append(svg('text',{x:(xp(old)+xp(n))/2,y:yy-7,'text-anchor':'middle','font-size':12,'font-weight':900,fill:'#ccfce7'},signed(n-old)));});markers.append(svg('circle',{cx:xp(q.target),cy:73,r:6,fill:'#9bbcfc',stroke:'#f5fbff','stroke-width':2}));}
+ if(show&&axisLayout.compact)markers.append(svg('circle',{cx:xp(q.target),cy:73,r:16,fill:'none',stroke:'currentColor','stroke-width':2}));
  axis.setAttribute('aria-valuenow',String(guess));axis.setAttribute('aria-valuetext',placing&&!placed?phaseText('未選択','Not selected'):fmt(guess));
  $('currentPosition').textContent=placing?(placed?phaseText('選択：','Selected: ')+fmt(guess):phaseText('出発点を選択','Choose start')):t('pos',fmt(guess));
  const movementLabel=$('walkDisplacement');
@@ -683,7 +762,8 @@ renderPips();renderScore();drawTrack(true);return;
 if(challenge&&performance.now()>=deadline){finishChallenge();return;}
  const target=challenge?question.target:question.path[checkpoint];
  const correct=guess===target;
- if(!challenge&&!correct){practice?.answer(practiceId,false);practiceCopy();missed=true;feedback='bad';renderFeedback();return;}
+ if(!challenge&&!correct){
+  moveErrors[checkpoint===question.path.length-1?'end':'middle']++;practice?.answer(practiceId,false);practiceCopy();missed=true;feedback='bad';renderFeedback();return;}
  if(!challenge&&checkpoint<question.path.length-1){
   checkpoint++;
   $('practiceHintText').hidden=true;practiceCopy();
@@ -698,7 +778,7 @@ if(challenge&&performance.now()>=deadline){finishChallenge();return;}
  $('practiceHintText').hidden=true;
  locked=true;
  answers.push(correct&&!missed);
- streak=correct?streak+1:0;
+ streak=correct?streak+1:0;if(challenge)highestStreak=Math.max(streak,highestStreak);
  feedback=correct?'good':'bad';
  if(challenge){
   if(!correct){deadline-=5000;challengeAdjustment='penalty';}
@@ -721,11 +801,11 @@ if(challenge&&performance.now()>=deadline){finishChallenge();return;}
 function next(){if(tutorial){if(!locked)return;if(tutorialStep===TUTORIAL_LENGTH-1){tutorialPassed=true;saveState();startStage(0);}else{tutorialStep++;renderQuestion();window.scrollTo({top:0,left:0,behavior:"instant"});}return;}if(challenge||!locked)return;if(answers.length>=COUNT)finishStage();else renderQuestion()}
 function award(stage){
  const type=stage===null?'challenge':'chapter',id=stage===null?null:STAGES[stage].id;
- const c={type,stage:id,correct:answers.filter(Boolean).length,total:answers.length,accuracy:grading(),date:stamp(),id:uniqueId(),...(type==='chapter'?{retried:answers.filter(ok=>!ok).length}:{}),perfect:type==='chapter'&&answers.length===COUNT&&answers.every(Boolean),attempt:id?(records[id]?.attempts||0)+1:++attempts};
+ const c={type,summary:practice?summaryOf(practice.snapshot()):{highestStreak},stage:id,correct:answers.filter(Boolean).length,total:answers.length,accuracy:grading(),date:stamp(),id:uniqueId(),...(type==='chapter'?{retried:answers.filter(ok=>!ok).length}:{}),perfect:type==='chapter'&&answers.length===COUNT&&answers.every(Boolean),attempt:id?(records[id]?.attempts||0)+1:++attempts};
  record(c);certificates.unshift(c);certificates=certificates.slice(0,50);saveState();
  return c;
 }
-function finishStage(){if(winPending)return;winPending=true;locked=true;practice?.end();const c=award(chapter);openAward(c);renderChapters()}
+function finishStage(){if(winPending)return;winPending=true;locked=true;syncClock();practice?.end();const c=award(chapter);openAward(c);renderChapters()}
 function finishChallenge(){if(expired)return;expired=true;locked=true;clearRunning();const c=award(null);openAward(c);renderScore();}
 function retranslate(){document.documentElement.lang=lang;practiceCopy();if($('certOverlay').open)renderPracticeResult(latest);$('nameInput').placeholder=t('nameExample');$('certificate').setAttribute('aria-label',t('certHeading'));$('historyNav').textContent=t('historyNav');document.querySelectorAll('[data-i]').forEach(el=>{const v=t(el.dataset.i);if(el.dataset.i==='heroTitle'||el.dataset.i==='heroSub')el.innerHTML=v;else el.textContent=v});$('langNav').textContent=lang==='ja'?'EN':'日本語';$('awardLanguage').textContent=$('langNav').textContent;renderLessons();renderChapters();if(screen==='history')renderHistory();$('track').setAttribute('aria-label',t('lineTitle'));if(latest&&!$('certOverlay').classList.contains('hide'))openAward(latest);if(screen==='game'&&question){$('gameTitle').textContent=tutorial?t('tutorialTitle'):challenge?t('challengeTitle'):(lang==='ja'?STAGES[chapter].ja:STAGES[chapter].en);renderEquation();$('startHint').textContent=question.zero?t('fromZero'):t('startPoint',fmt(question.start));if(tutorial){
  $('gameFooter').textContent=t('tutorialFooter');
@@ -736,11 +816,32 @@ function retranslate(){document.documentElement.lang=lang;practiceCopy();if($('c
 }else{$('gameFooter').textContent=challenge?t('challengeFinal'):t('finalNote');if(!challenge&&checkpoint>1)$('startHint').textContent=t('stepProgress',checkpoint,question.path.length-1,fmt(origin()));renderFeedback();}renderScore();if(placing)placementUI();else if(!locked&&feedback==='ready'&&!challenge&&checkpoint===1)placementUI();drawTrack(locked);}}
 function renderHistory(){const grid=$('historyList');grid.replaceChildren();const owned=certificates;$('recordBest').textContent=t('best',best);$('graduate').classList.toggle('hide',!STAGES.every(stage=>records[stage.id]));$('deleteRecords').disabled=!owned.length&&!tutorialPassed&&!Object.keys(records).length;if(!owned.length){const p=document.createElement('p');p.className='empty';p.textContent=t('empty');grid.append(p);return}owned.forEach(c=>{const b=document.createElement('div');b.className='history';const small=document.createElement('small');small.textContent=c.date+(c.archived?' · '+t('legacy'):'');const title=document.createElement('b');title.textContent=c.type==='challenge'?t('challengeCert'):(c.perfect?t('perfectCert'):t('chapterCert'));const desc=document.createElement('div');desc.textContent=c.type==='challenge'?t('certScore',c.correct):`${STAGES.find(stage=>stage.id===c.stage)?.[lang]||''} · ${t('accuracy',c.accuracy)}`;const btn=document.createElement('button');btn.textContent=t('certAgain');btn.addEventListener('click',()=>openAward(c));b.append(small,title,desc,btn);grid.append(b)})}
 function renderPracticeResult(c){
- const output=$('practiceResult'), summary=c?.type==='chapter'&&winPending?practice?.snapshot():null;
- output.hidden=!summary;
- if(!summary)return;
- const pct=n=>n===null?'—':Math.round(n*100)+'%';
- output.textContent=phaseText('演習結果　最終正答率 ','Practice results · Final accuracy ')+pct(summary.rate)+' · '+phaseText('自力正答率 ','Independent accuracy ')+pct(summary.selfRate)+' · '+phaseText('最高コンボ ','Best combo ')+summary.bestCombo+' · '+phaseText('自力・ヒント・再挑戦 ','Independent / Assisted / Retry ')+[summary.selfCorrect,summary.hintCorrect,summary.retryCorrect].join(' / ');
+ const output=$('practiceResult'),s=c?.summary;
+ output.replaceChildren();output.hidden=!s;
+ if(!s)return;
+ const pct=n=>n==null?'—':Math.round(n*100)+'%';
+ const cell=(ja,en,val)=>{
+  const el=document.createElement('div'),b=document.createElement('strong');
+  b.textContent=val;el.append(phaseText(ja,en)+' ',b);output.append(el);
+ };
+ if(c.type==='challenge'){
+  cell('60秒チャレンジ','60 s challenge',c.correct+' / '+c.total);
+  cell('正答率','Accuracy',c.total?c.accuracy+'%':'—');
+  cell('最高連続正解','Best streak',s.highestStreak);
+  return;
+ }
+ cell('最終正答率','Final accuracy',pct(s.rate));cell('自力正答率','Independent',pct(s.selfRate));
+ cell('最高コンボ','Best combo',s.bestCombo);
+ const split=document.createElement('div');
+ split.className='breakdown';output.append(split);
+ split.textContent=phaseText('初回自力 ／ ヒントで初回正解 ／ 再挑戦で正解','Solo / First try with hint / After retry');
+ const totals=document.createElement('strong');
+ totals.textContent=[s.selfCorrect,s.hintCorrect,s.retryCorrect].join(' / ');split.append(totals);
+ const note=document.createElement('small');
+ note.textContent=phaseText('ヒント利用 '+s.hintsUsed+'問 · 学習時間 '+Math.floor(s.elapsedMs/1000)+'秒','Hints on '+s.hintsUsed+' questions · '+Math.floor(s.elapsedMs/1000)+' s of practice')+'\n'+
+ phaseText('誤答回数　出発点 '+s.start+' ／ 途中 '+s.middle+' ／ 終点 '+s.end,'Errors · Start '+s.start+' / Intermediate '+s.middle+' / End '+s.end)+'\n'+
+ phaseText('自力正解には出発点の誤りとヒント利用を含みません。賞状は従来どおり移動の初回正解で判定します。','Independent answers require a correct start and no hints. The award counts first-try moves as before.');
+ output.append(note);
 }
 function openAward(c){latest=c;renderPracticeResult(c);drawCertificate(c);$('certOverlay').classList.remove('hide');if(!$('certOverlay').open)$('certOverlay').showModal();$('certStat').textContent=c.type==='graduation'?t('graduation'):t('counts',c.correct,c.total-c.correct,c.total);$('certTime').textContent=c.date;
  const summary=$('certificateLearning');
