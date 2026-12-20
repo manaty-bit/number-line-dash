@@ -1,0 +1,154 @@
+/* Phase 7: keep the equation, axis and controls together. */
+#gameScreen .gamegrid{grid-template-areas:"question score" "board board" "feedback action" "tools tools" "note note"}
+#practiceTools{grid-area:tools;display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;color:var(--mintDeep);font-size:13px}
+#practiceTools #practiceHint,#gameScreen #resetPosition,#gameScreen .move{min-height:44px}
+#practiceTools #practiceHint,#review button{border:1px solid #93b3a5;background:#eff8f3;color:#155343;padding:5px 10px;border-radius:9px;font-weight:750}
+#practiceHintText{flex-basis:100%;margin:0;line-height:1.45}
+#practiceCombo{font-weight:800}
+#gameScreen[data-phase=done] :is(.pad,.controlrow,#practiceTools,#walkTools),#gameScreen .boardlegend{display:none!important}
+#gameScreen[data-phase=place] .controlrow small{font-size:12px}
+#gameScreen .axis-key{font-size:12px}
+#gameScreen #track .ticktxt{font-variant-numeric:tabular-nums}
+#gameScreen #review{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;margin:6px 0 1px;text-align:center}
+#review button{font-size:14px;min-height:44px;min-width:46px}
+#review button:disabled{opacity:.5}
+#reviewMath{display:block;font:clamp(19px,3vw,28px)/1.2 "MANATY Walk Math",serif}
+#reviewText{color:#285748;font-size:13px;font-weight:700}
+#practiceResult{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:0 0 9px;line-height:1.35}
+#practiceResult div{font-size:12px;background:#ecf5f0;color:#255448;padding:5px;border-radius:8px;text-align:center;overflow-wrap:anywhere}
+#practiceResult strong{display:block;font-size:17px}
+#practiceResult small{grid-column:1/-1;text-align:left;color:#2d5148}
+#gameScreen[data-replay=true] #markers,#gameScreen[data-replay=true] #routes{visibility:hidden}
+#gameScreen[data-replay=true] .axis-key{opacity:.75}
+#gameScreen[data-phase=done] .answercard .detail{overflow-wrap:anywhere}
+@media(max-width:660px){
+ #gameScreen[data-tutorial=false] .gamegrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"question" "score" "board" "action" "tools" "feedback" "note";gap:4px}
+ #gameScreen .question-card{padding:6px 9px}
+ #gameScreen .question-card .equation{font-size:clamp(22px,6.4vw,32px);line-height:1.18;margin:3px 0}
+ #gameScreen .question-card .starting{margin:0}
+ #gameScreen[data-tutorial=false] .scorecard{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:6px;padding:3px 9px}
+ #gameScreen .scorecard .mini,#gameScreen .scorenumbers{display:flex;align-items:center;flex-direction:row;gap:6px;margin:0}
+ #gameScreen .scorenumbers strong{font-size:18px;line-height:1.2}
+ #gameScreen .scoretop{display:none}
+ #gameScreen #timeRemain{font-size:15px}
+ #gameScreen .controlrow{margin:0}
+ #gameScreen .controlrow small{flex:1;line-height:1.3}
+ #gameScreen .answercard{padding:6px 8px}
+ #gameScreen .result-action .action{min-height:44px}
+ #gameScreen #review{gap:4px}
+ #review button{padding:4px 6px}
+ #reviewText{font-size:12px}
+ #gameScreen .board{padding:4px}
+ #gameScreen .axis-key{font-size:11px}
+ #gameScreen .gametitle{font-size:14px}
+ #gameScreen .direction-picker button{min-width:0;flex:1;padding:3px}
+ #gameScreen #walkTools button{min-height:40px}
+}
+@media(orientation:landscape) and (max-height:500px){
+ #gameScreen[data-tutorial] .gamegrid{grid-template-columns:minmax(0,1fr) minmax(175px,30%);grid-template-areas:"question score" "board action" "board tools" "feedback feedback" "note note";gap:4px;grid-template-rows:auto auto 1fr auto auto;align-items:start}
+ #gameScreen[data-tutorial=true][data-phase] .gamegrid{grid-template-areas:"question action" "board action" "feedback feedback" "note note";grid-template-columns:minmax(0,1fr) minmax(164px,29%);grid-template-rows:auto 1fr auto auto}
+ #gameScreen[data-tutorial=true] .result-action{align-self:start;display:flex;flex-direction:column}
+ #gameScreen .direction-picker{flex-direction:column;width:100%}
+ #gameScreen .direction-picker button{flex:1;min-height:42px}
+ #gameScreen .gamehead{margin:0}
+ #gameScreen .gamecard{padding:3px 6px}
+ #gameScreen .question-card .equation{font-size:22px;margin:0;line-height:1.15}
+ #gameScreen .question-card .starting,#gameScreen .boardtop b,#gameScreen .axis-key,#gameScreen .progressline,#gameScreen .scoretop{display:none}
+ #gameScreen .scorecard{padding:4px 8px}
+ #gameScreen .scorenumbers strong{font-size:20px}
+ #gameScreen .board{padding:3px}
+ #gameScreen .boardtop{justify-content:space-between}
+ #gameScreen .pad{margin:2px 0}
+ #gameScreen .controlrow{margin:0}
+ #gameScreen .controlrow small{flex:1}
+ #gameScreen .move,#gameScreen #resetPosition{min-height:40px}
+ #gameScreen .boardtop #currentPosition{padding:1px 6px;font-size:12px}
+ #gameScreen .walk-guide{line-height:1.16}
+ #gameScreen #walkGuideTitle,#gameScreen #walkGuideBody{font-size:12px}
+ #gameScreen #reviewMath{font-size:20px}
+ #gameScreen .gametitle{font-size:13px}
+ #gameScreen .result-action .action{min-height:44px}
+ #practiceTools{gap:6px}
+}
+#practiceResult small{white-space:pre-line;line-height:1.5}
+#certOverlay .modal{min-width:0}
+#certOverlay .canvasbox{display:block;max-height:none;overflow:visible}
+#certOverlay .canvasbox canvas{margin:auto;max-width:100%;height:auto}
+#certOverlay #practiceResult{font-variant-numeric:tabular-nums}
+#certOverlay #practiceResult small{background:#f4f9f4;border-radius:8px;padding:7px}
+#gameScreen #reviewMath{overflow-wrap:anywhere}
+#gameScreen .board #markers text[fill="#bd702f"]{fill:#8d450c}
+body[data-ui=fun] #gameScreen .board #markers text[fill="#bd702f"]{fill:#ffd48a}
+@media(max-width:660px){
+ #certOverlay{padding:9px}
+ #certOverlay .modal{padding:13px;border-radius:16px}
+ #certOverlay .modal h2{font-size:20px}
+ #certOverlay .modalaction{gap:6px}
+ #certOverlay .modalaction button{min-height:44px;font-size:13px;padding:6px 10px}
+ #gameScreen #reviewMath{font-size:clamp(16px,4.85vw,19px)}
+}
+#practiceResult .breakdown{grid-column:1/-1}
+
+#prefs{width:min(410px,94vw);padding:18px;max-height:92dvh;border:1px solid var(--line);border-radius:17px;background:#fff;color:#162f3b}
+#prefs::backdrop{background:#0c1e2bb8}
+.prefsLine{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.prefsLine h2{font-size:20px;margin:0}
+#prefs fieldset{border:none;padding:0;display:flex;gap:6px;margin:15px 0;min-width:0}
+#prefs legend{font-weight:750;margin:0 0 5px;font-size:14px}
+#prefs button,#prefs #themeNav{flex:1;min-width:0;border:1px solid #b6ccc5;color:#22443e;border-radius:8px;background:#f5f9f6;font-size:14px;min-height:44px;padding:6px}
+#prefs .prefsLine button{flex:none;padding:5px 14px}
+#prefs button[aria-pressed=true],#prefs #themeNav[aria-pressed=true]{background:#166454;border-color:#166454;color:white;font-weight:800}
+#criteria{font-size:13px;line-height:1.55;margin:10px 0 0}
+#certificate{display:block;width:min(100%,720px);height:auto;aspect-ratio:3/2;margin:auto;-webkit-touch-callout:default;user-select:auto}
+#certificate:not([src]){visibility:hidden}
+#certMessage:empty{display:none}
+#certSave:disabled{opacity:.6}
+#certOverlay .canvasbox{padding:5px}
+#certOverlay .modalaction{position:sticky;bottom:0;padding:6px;background:#f5f5ee;z-index:1;border-radius:8px}
+#certOverlay .modalaction button{min-height:44px}
+#prefsOpen{min-height:42px}
+#gameScreen .move,#gameScreen .textbtn{touch-action:manipulation}
+html[data-color=dark]{color-scheme:dark;background:#101c26;--ink:#ebf3fa;--muted:#bcd0df;--mintDeep:#80e2c6;--line:#425765;--dark:#c3e8ed;--cream:#101c26}
+html[data-color=dark] body{background:#101c26;color:#ebf3fa;--cream:#101c26;--shadow:none}
+#certMessage{overflow-wrap:anywhere}
+#certOverlay .certdetail{flex-wrap:wrap;gap:4px 10px}
+#certOverlay .certdetail span{overflow-wrap:anywhere}
+#historyScreen .history small{overflow-wrap:anywhere}
+#historyScreen .history button{min-height:44px}
+#prefs button:focus-visible{outline:3px solid #397771;outline-offset:2px}
+html[data-color=dark] #prefs button:focus-visible{outline-color:#ffd385}
+
+html[data-color=dark] body .wordmark,html[data-color=dark] body .wordmark span,html[data-color=dark] body h1,html[data-color=dark] body h2,html[data-color=dark] body h3,html[data-color=dark] .learnhead h1,html[data-color=dark] .gametitle,html[data-color=dark] .equation,html[data-color=dark] .lesson .example,html[data-color=dark] .history b{color:#f3f8ff}
+html[data-color=dark] body .tutorial-invite,html[data-color=dark] body .chcard,html[data-color=dark] body .chcard.done,html[data-color=dark] body .lesson,html[data-color=dark] body .history,html[data-color=dark] body .modal,html[data-color=dark] body #prefs,html[data-color=dark] body #certOverlay .modalaction,html[data-color=dark] #gameScreen .gamecard,html[data-color=dark] #gameScreen .answercard{background:#1d2c39;color:#f3f8ff;border-color:#405867;box-shadow:none}
+html[data-color=dark] body .chcard:hover,html[data-color=dark] body .chcard.done:hover{background:#233c48;border-color:#88dbc6}
+html[data-color=dark] body .chcard .num,html[data-color=dark] body .chcard .foot,html[data-color=dark] body .chcard .tag,html[data-color=dark] body .eyebrow,html[data-color=dark] body .lesson .index,html[data-color=dark] body .back,html[data-color=dark] body .textbtn,html[data-color=dark] body #reviewText,html[data-color=dark] body .history button,html[data-color=dark] body #recordBest,html[data-color=dark] body .smallcaps,html[data-color=dark] body #practiceTools{color:#91ead2}
+html[data-color=dark] body .tutorial-copy p,html[data-color=dark] body .chcard p,html[data-color=dark] body .lesson p,html[data-color=dark] body .learnhead p,html[data-color=dark] body .history small,html[data-color=dark] body .history div,html[data-color=dark] body .modal p,html[data-color=dark] body .footer,html[data-color=dark] body .footer a,html[data-color=dark] body .empty,html[data-color=dark] body .certdetail,html[data-color=dark] body #gameScreen .hintfooter,html[data-color=dark] body #gameScreen .controlrow small,html[data-color=dark] body #gameScreen .answercard p{color:#c4d6e4}
+html[data-color=dark] body .chcard .goarrow,html[data-color=dark] body .progresspill,html[data-color=dark] body .lesson .example,html[data-color=dark] body .lesson .index,html[data-color=dark] body .navbtn,html[data-color=dark] body .action.outline,html[data-color=dark] body .input,html[data-color=dark] body .history button,html[data-color=dark] body .history .btn,html[data-color=dark] body #prefs button,html[data-color=dark] body #prefs #themeNav,html[data-color=dark] body #practiceResult div,html[data-color=dark] body #practiceResult small,html[data-color=dark] body #certOverlay .canvasbox,html[data-color=dark] body #gameScreen .boardtop #currentPosition,html[data-color=dark] body #gameScreen .starting,html[data-color=dark] body #gameScreen #practiceHint,html[data-color=dark] body #gameScreen #walkTools button,html[data-color=dark] body #review button,html[data-color=dark] body .direction-picker button,html[data-color=dark] body #gameScreen .answercard .iconround{background:#273f50;color:#e3f1fa;border-color:#537384}
+html[data-color=dark] body .action:not(.outline),html[data-color=dark] body #gameScreen #nextAnswer,html[data-color=dark] body #prefs [aria-pressed=true],html[data-color=dark] body #prefs #themeNav[aria-pressed=true]{background:#92e5cd;color:#10362e;border-color:#92e5cd}
+html[data-color=dark] body[data-ui=fun] .action.gold,html[data-color=dark] body[data-ui=fun] #gameScreen #nextAnswer{background:#ffd384;color:#422b00;border-color:#ffd384}
+html[data-color=dark] body .challenge-banner{background:#203e55;border-color:#506c80;color:#fff}
+html[data-color=dark] body .challenge-banner p,html[data-color=dark] body .challenge-banner h3{color:#ebf5ff}
+html[data-color=dark] body #gameScreen .board{background:#112330;color:#e7f0ff;border-color:#41606f}
+html[data-color=dark] body #gameScreen .ticktxt{fill:#e5f1fe}
+html[data-color=dark] body #gameScreen .ticktxt.zero-tick,html[data-color=dark] body #gameScreen .axis-arrow{fill:#8aedcf}
+html[data-color=dark] body #gameScreen .tline,html[data-color=dark] body #gameScreen .axisline{stroke:#9db5c5}
+html[data-color=dark] body #gameScreen .route,html[data-color=dark] body #gameScreen #markers [stroke="#81e7be"]{stroke:#86f0d3}
+html[data-color=dark] body #gameScreen .guessroute{stroke:#ffc371}
+html[data-color=dark] body #gameScreen #markers [fill="#81e7be"],html[data-color=dark] body #gameScreen #markers [fill="#84e7bd"],html[data-color=dark] body #gameScreen #markers [fill="#ccfce7"]{fill:#8eeed4}
+html[data-color=dark] body #gameScreen .board #markers text[fill="#bd702f"]{fill:#ffcc87}
+html[data-color=dark] body #gameScreen .boardtop b,html[data-color=dark] body #gameScreen .axis-key,html[data-color=dark] body #gameScreen #walkDisplacement{color:#c2e6f0}
+html[data-color=dark] body #gameScreen .scorecard,html[data-color=dark] body #gameScreen .walk-guide,html[data-color=dark] body #gameScreen .walk-guide::after,html[data-color=dark] body #gameScreen .answercard.good,html[data-color=dark] body #gameScreen .move{color:#d4fff0;background:#163e3b;border-color:#40877a}
+html[data-color=dark] body #gameScreen .scorenumbers strong,html[data-color=dark] body #gameScreen .scorenumbers span,html[data-color=dark] body #gameScreen .scoretop,html[data-color=dark] body #gameScreen .scorecard .mini,html[data-color=dark] body #gameScreen #timeRemain,html[data-color=dark] body #gameScreen .answercard.good p,html[data-color=dark] body #gameScreen .walk-guide strong,html[data-color=dark] body #gameScreen .walk-guide span{color:#c6ffeb}
+html[data-color=dark] body #gameScreen .move.neg{background:#243f60;color:#d9eaff;border-color:#577ba9}
+html[data-color=dark] body #gameScreen .answercard.bad,html[data-color=dark] body #gameScreen .answercard.bad p{background:#512e27;color:#ffded0;border-color:#b07a65}
+html[data-color=dark] body #gameScreen .equation mark{background:#365c5d;color:#fff}
+html[data-color=dark] body #gameScreen .progressline i{background:#546975}
+html[data-color=dark] body #gameScreen .progressline .good{background:#79daba}
+html[data-color=dark] body #gameScreen .progressline .current{background:#ffca75}
+html[data-color=dark] body button:focus-visible,html[data-color=dark] body a:focus-visible,html[data-color=dark] body #gameScreen #track:focus-visible{outline:3px solid #ffcd75;outline-offset:1px}
+html[data-color=dark] body .ml-brand-symbol{background:transparent;padding:0}
+html[data-color=dark] body #gameScreen #submitAnswer:disabled,html[data-color=dark] body #deleteRecords:disabled,html[data-color=dark] body #review button:disabled{background:#2c3a48;color:#b7c7d3;opacity:1;border-color:#455968;box-shadow:none}
+html[data-color=dark] body .modal .input::placeholder{color:#b2c6d3}
+html[data-color=dark] body #gameScreen .back,html[data-color=dark] body #gameScreen #resetPosition,html[data-color=dark] body .history button,html[data-color=dark] body .history .tag,html[data-color=dark] body .history .smallcaps{color:#a0e9dd}
+html[data-color=dark] body .history b,html[data-color=dark] body .chcard.done h3,html[data-color=dark] body #gameScreen .gametitle{color:#f3f8ff}
+html[data-color=dark] body .chcard.done .num,html[data-color=dark] body .chcard.done .tag,html[data-color=dark] body #gameScreen #missionNum,html[data-color=dark] body #gameScreen #progressHelp{color:#9bedd6}
