@@ -75,10 +75,10 @@ async function course(page,width,height){
   await click('submitAnswer');
   assert.match(await page.locator('#equation').textContent(),new RegExp('=\\s*'+String(last).replace('-','−')+'$'));
   if(i===0){
-   await click('langNav');assert.match(await page.locator('#walkGuideTitle').textContent(),/destination/);
+   await click('prefsOpen');await click('langNav');assert.match(await page.locator('#walkGuideTitle').textContent(),/destination/);
    await click('themeNav');assert.equal(await page.locator('body').getAttribute('data-ui'),'fun');
    assert.equal(await axisValue(page),last);
-   await click('langNav');await click('themeNav');
+   await click('jaChoice');await click('simpleChoice');await click('prefsClose');
    if(out)await page.screenshot({path:path.join(out,'tutorial-solved-'+width+'.png')});
   }
   await click('nextAnswer');
@@ -139,3 +139,4 @@ async function exercise(page){
   }
  }finally{await b.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});
+

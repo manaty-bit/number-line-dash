@@ -36,8 +36,10 @@ for(const [width,height] of [[320,568],[375,667],[390,844],[667,375],[844,390],[
   });
   assert.deepEqual(result,[],width+' '+key+' '+result);
  };
+ await click('#prefsOpen');
  if(width===667||width===390)await click('#langNav');
  if(width===844||width===390)await click('#themeNav');
+ await click('#prefsClose');
  const tap=async n=>{
   const pt=await p.evaluate(n=>{const svg=document.getElementById('track'),v=new DOMPoint(walkQA.xp(n),73).matrixTransform(svg.getScreenCTM());return [v.x,v.y]},n);
   await p.touchscreen.tap(...pt);
@@ -116,7 +118,7 @@ assert.equal(stats,4000);
   await click('#certClose');await p.reload();await click('#historyNav');await click('.history:nth-child(2) button');
   assert.match(await p.innerText('#practiceResult'),/60%/);
   
-  assert.ok(await p.evaluate(()=>{const b=document.getElementById('certificate').getBoundingClientRect();return Math.abs(b.width/b.height-1440/1018)<0.01&&b.width>250}));
+  assert.ok(await p.evaluate(()=>{const b=document.getElementById('certificate').getBoundingClientRect();return Math.abs(b.width/b.height-2400/1600)<0.01&&b.width>250}));
   await click('#awardName');await p.fill('#nameInput','TEST NAME');await click('#nameSave');
   assert.ok(await p.evaluate(()=>!JSON.stringify(localStorage).includes('TEST NAME')));
   const save=p.waitForEvent('download');await click('#certSave');
